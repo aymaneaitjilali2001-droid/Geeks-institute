@@ -1,0 +1,254 @@
+/* --- Reset léger --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: #111;
+    line-height: 1.5;
+}
+
+/* --- Header --- */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background-color: #fff;
+}
+
+header h3 {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: orangered;
+}
+
+header p {
+    margin: 0;
+}
+
+/* --- Hero --- */
+.hero {
+    position: relative;
+    width: 100%;
+}
+
+.hero img {
+    width: 100%;
+    display: block;
+}
+
+.hero-content {
+    position: absolute;
+    top: 20%;
+    left: 8%;
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-size: 60px;
+    margin: 15px 0;
+    line-height: 1.1;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #333;
+}
+
+.hero-content button {
+    background-color: orangered;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.hero-content button:hover {
+    background-color: #d43e00;
+    transform: translateY(-1px);
+}
+
+/* --- Section générique --- */
+section {
+    display: flex;
+    gap: 20px;
+    padding: 40px;
+}
+
+section > div {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+section > div:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+section img {
+    width: 100%;
+    display: block;
+}
+
+section p {
+    margin: 8px 15px;
+}
+
+section button {
+    background-color: orangered;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    margin: 0 15px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+section button:hover {
+    background-color: #d43e00;
+}
+
+/* --- Products --- */
+.products {
+    display: flex;
+    gap: 24px;
+    padding: 0 40px 40px;
+    flex-wrap: wrap;
+}
+
+.product {
+    flex: 1 1 280px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.product:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.product img {
+    width: 100%;
+    display: block;
+}
+
+.product > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.product > div p {
+    margin: 6px 0;
+}
+
+.product h4 {
+    margin: 6px 0 0;
+    font-size: 17px;
+}
+
+.product .price {
+    font-weight: 700;
+    color: #111;
+}
+
+.product button {
+    background-color: orangered;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin: 10px 15px 15px;
+    width: calc(100% - 30px);
+}
+
+.product button:hover {
+    background-color: #d43e00;
+}
+
+/* --- Footer --- */
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    border-top: 1px solid #eee;
+    margin-top: 20px;
+}
+
+footer > div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+footer a {
+    color: #333;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: orangered;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    header, section, footer {
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    section, .products {
+        flex-direction: column;
+    }
+}
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.socials a {
+    color: #111;
+    font-size: 20px;
+    transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.socials a:hover {
+    color: orangered;
+    transform: translateY(-2px);
+}
