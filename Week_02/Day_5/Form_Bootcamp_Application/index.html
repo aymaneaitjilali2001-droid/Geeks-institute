@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NovaCode</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#f5f4ed] text-[#17221f]">
+
+    <!-- HEADER -->
+    <header class="h-[42px] border-b border-[#dddcd5] bg-[#f8f7f1]">
+
+        <div class="max-w-[1010px] h-full mx-auto px-5
+                    flex items-center justify-between">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-2 text-xs font-bold">
+
+                <div class="w-5 h-5 rounded-full
+                            bg-[#17221f] text-[#c8f33d]
+                            flex items-center justify-center text-[9px]">
+                    &lt;/&gt;
+                </div>
+
+                <span>NovaCode</span>
+
+            </div>
+
+            <p class="text-[8px] text-gray-500">
+                Full-Stack Bootcamp · 2026 cohort
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="max-w-[1010px] mx-auto mt-8 px-5 pb-16
+                 grid grid-cols-1 md:grid-cols-[1fr_1.1fr]
+                 gap-8">
+
+
+        <!-- LEFT -->
+        <section class="pt-1">
+
+            <!-- Badge -->
+            <div class="inline-block bg-white rounded-full
+                        px-3 py-1 text-[7px] font-bold
+                        tracking-widest">
+
+                🔴 APPLICATIONS OPEN
+
+            </div>
+
+
+            <!-- Title -->
+            <h1 class="relative max-w-[300px]
+                       mt-4 mb-3
+                       text-[31px] leading-[0.95]
+                       tracking-[-1.5px] font-black">
+
+                Build the skills.<br>
+                Change your<br>
+                story.
+
+                <span class="absolute
+                             bottom-[-2px] left-0
+                             w-[238px] h-[7px]
+                             bg-[#c8f33d] -z-10">
+                </span>
+
+            </h1>
+
+
+            <!-- Description -->
+            <p class="max-w-[310px]
+                      text-[10px] leading-relaxed
+                      text-gray-500">
+
+                Tell us where you are and where you want to go.
+                No computer science degree required — just curiosity,
+                consistency, and the courage to begin.
+
+            </p>
+
+
+            <!-- STATISTICS -->
+            <div class="grid grid-cols-3 gap-1.5
+                        max-w-[310px] mt-5">
+
+                <div class="bg-white border border-gray-200
+                            rounded-lg p-2.5">
+
+                    <strong class="block text-sm">
+                        12
+                    </strong>
+
+                    <span class="text-[7px] text-gray-500">
+                        weeks
+                    </span>
+
+                </div>
+
+
+                <div class="bg-white border border-gray-200
+                            rounded-lg p-2.5">
+
+                    <strong class="block text-sm">
+                        24
+                    </strong>
+
+                    <span class="text-[7px] text-gray-500">
+                        seats
+                    </span>
+
+                </div>
+
+
+                <div class="bg-white border border-gray-200
+                            rounded-lg p-2.5">
+
+                    <strong class="block text-sm">
+                        100%
+                    </strong>
+
+                    <span class="text-[7px] text-gray-500">
+                        hands-on
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK TIP -->
+            <div class="max-w-[310px] mt-3
+                        p-3 rounded-lg
+                        bg-[#d7f1e7]
+                        text-[8px] leading-relaxed">
+
+                <strong>Quick tip:</strong>
+
+                Your progress is saved while this page stays open.
+                Take your time and be specific.
+
+            </div>
+
+            <p class="max-w-[310px] mt-6 text-[7px] text-gray-400">
+                Built for learning: HTML, Tailwind CSS, DOM events, and form validation.
+            </p>
+
+        </section>
+
+
+        <!-- RIGHT -->
+        <section class="bg-white rounded-[17px]
+                        p-5 shadow-sm">
+
+            <!-- FORM VIEW -->
+            <form id="applicationForm">
+
+                <!-- APPLICATION HEADER -->
+
+                <div>
+
+                    <small class="text-[7px]
+                                  tracking-[2px]
+                                  text-gray-400">
+
+                        YOUR APPLICATION
+
+                    </small>
+
+
+                    <div class="flex justify-between items-center">
+
+                        <h2 class="text-xs font-bold">
+                            Let's get to know you
+                        </h2>
+
+                        <strong id="progressLabel" class="text-[8px]">
+                            0%
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Progress -->
+                    <div class="h-[5px] mt-2
+                                bg-gray-200 rounded-full overflow-hidden">
+
+                        <div id="progressBar"
+                             class="h-full w-0 bg-[#17221f] transition-all duration-300 ease-out">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ABOUT YOU -->
+
+                <div class="mt-6 pb-4
+                            border-b border-gray-100">
+
+                    <h3 class="text-[10px] font-bold">
+                        1. About you
+                    </h3>
+
+                    <p class="text-[7px] text-gray-400 mt-1">
+                        Start with the essentials.
+                    </p>
+
+
+                    <!-- Full name -->
+                    <label class="block text-[7px] font-bold mt-3 mb-1">
+                        Full name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        placeholder="e.g. Lina Amrani"
+                        required
+                        class="form-field w-full h-7 px-2
+                               border border-gray-200
+                               rounded-lg
+                               bg-[#faf9f5]
+                               text-[8px]
+                               outline-none focus:border-[#17221f]"
+                    >
+
+
+                    <!-- Email + Phone -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2
+                                gap-2">
+
+                        <div>
+
+                            <label class="block text-[7px] font-bold mt-2 mb-1">
+                                Email address *
+                            </label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="you@example.com"
+                                required
+                                class="form-field w-full h-7 px-2
+                                       border border-gray-200
+                                       rounded-lg
+                                       bg-[#faf9f5]
+                                       text-[8px]
+                                       outline-none focus:border-[#17221f]"
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="block text-[7px] font-bold mt-2 mb-1">
+                                Phone number *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="phone"
+                                name="phone"
+                                placeholder="+212 6 12 34 56 78"
+                                required
+                                class="form-field w-full h-7 px-2
+                                       border border-gray-200
+                                       rounded-lg
+                                       bg-[#faf9f5]
+                                       text-[8px]
+                                       outline-none focus:border-[#17221f]"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- City + Track -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2
+                                gap-2">
+
+                        <div>
+
+                            <label class="block text-[7px] font-bold mt-2 mb-1">
+                                City *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="city"
+                                name="city"
+                                placeholder="Casablanca"
+                                required
+                                class="form-field w-full h-7 px-2
+                                       border border-gray-200
+                                       rounded-lg
+                                       bg-[#faf9f5]
+                                       text-[8px]
+                                       outline-none focus:border-[#17221f]"
+                            >
+
+                        </div>
+
+
+                        <div>
+
+                            <label class="block text-[7px] font-bold mt-2 mb-1">
+                                Preferred track *
+                            </label>
+
+                            <select
+                                id="track"
+                                name="track"
+                                required
+                                class="form-field w-full h-7 px-2
+                                       border border-gray-200
+                                       rounded-lg
+                                       bg-[#faf9f5]
+                                       text-[8px] outline-none focus:border-[#17221f]">
+
+                                <option value="">Choose a track</option>
+                                <option>Frontend</option>
+                                <option>Backend</option>
+                                <option>Full-Stack</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STARTING POINT -->
+
+                <div class="mt-5 pb-4 border-b border-gray-100">
+
+                    <h3 class="text-[10px] font-bold">
+                        2. Your starting point
+                    </h3>
+
+                    <p class="text-[7px] text-gray-400 mt-1">
+                        There is no wrong answer here.
+                    </p>
+
+
+                    <label class="block text-[7px] font-bold mt-3 mb-1">
+                        Coding experience *
+                    </label>
+
+                    <input type="hidden" id="experience" name="experience" required>
+
+                    <!-- EXPERIENCE -->
+                    <div class="grid grid-cols-1
+                                sm:grid-cols-3 gap-1.5">
+
+                        <div data-value="Beginner"
+                             class="experience-card border border-gray-200
+                                    rounded-lg p-2 cursor-pointer
+                                    transition-colors hover:border-gray-300">
+
+                            <strong class="block text-[8px]">
+                                Beginner
+                            </strong>
+
+                            <small class="text-[6px] text-gray-400">
+                                I'm starting fresh
+                            </small>
+
+                        </div>
+
+
+                        <div data-value="Explorer"
+                             class="experience-card border border-gray-200
+                                    rounded-lg p-2 cursor-pointer
+                                    transition-colors hover:border-gray-300">
+
+                            <strong class="block text-[8px]">
+                                Explorer
+                            </strong>
+
+                            <small class="text-[6px] text-gray-400">
+                                I know the basics
+                            </small>
+
+                        </div>
+
+
+                        <div data-value="Builder"
+                             class="experience-card border border-gray-200
+                                    rounded-lg p-2 cursor-pointer
+                                    transition-colors hover:border-gray-300">
+
+                            <strong class="block text-[8px]">
+                                Builder
+                            </strong>
+
+                            <small class="text-[6px] text-gray-400">
+                                I've built projects
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <label class="block text-[7px] font-bold mt-3 mb-1">
+                        Skills you already have
+                    </label>
+
+                    <div id="skillsWrap"
+                         class="flex flex-wrap items-center gap-1
+                                w-full min-h-7 px-2 py-1
+                                border border-gray-200
+                                rounded-lg
+                                bg-[#faf9f5]
+                                focus-within:border-[#17221f]">
+
+                        <input
+                            type="text"
+                            id="skillsInput"
+                            placeholder="HTML, CSS, JavaScript..."
+                            class="flex-1 min-w-[80px] h-5
+                                   bg-transparent
+                                   text-[8px]
+                                   outline-none"
+                        >
+
+                    </div>
+
+                    <p class="text-[6px] text-gray-400 mt-1">
+                        Press Enter or click Add · click a chip to remove it.
+                    </p>
+
+                </div>
+
+
+                <!-- MOTIVATION -->
+
+                <div class="mt-5">
+
+                    <h3 class="text-[10px] font-bold">
+                        3. Your motivation
+                    </h3>
+
+                    <p class="text-[7px] text-gray-400 mt-1">
+                        A few honest sentences are enough.
+                    </p>
+
+
+                    <div class="flex justify-between items-center mt-3 mb-1">
+
+                        <label class="text-[7px] font-bold">
+                            Why do you want to join? *
+                        </label>
+
+                        <span id="motivationCount" class="text-[7px] text-gray-400">
+                            0 / 400
+                        </span>
+
+                    </div>
+
+                    <textarea
+                        id="motivation"
+                        name="motivation"
+                        maxlength="400"
+                        required
+                        rows="4"
+                        placeholder="Tell us what you hope to learn and build..."
+                        class="form-field w-full px-2 py-2
+                               border border-gray-200
+                               rounded-lg
+                               bg-[#faf9f5]
+                               text-[8px]
+                               leading-relaxed
+                               outline-none focus:border-[#17221f]
+                               resize-none"
+                    ></textarea>
+
+
+                    <label class="block text-[7px] font-bold mt-3 mb-1">
+                        Portfolio or GitHub <span class="text-gray-400 font-normal">(optional)</span>
+                    </label>
+
+                    <input
+                        type="url"
+                        id="portfolio"
+                        name="portfolio"
+                        placeholder="https://github.com/username"
+                        class="w-full h-7 px-2
+                               border border-gray-200
+                               rounded-lg
+                               bg-[#faf9f5]
+                               text-[8px]
+                               outline-none focus:border-[#17221f]"
+                    >
+
+
+                    <label class="flex items-start gap-2 mt-4 cursor-pointer">
+
+                        <input
+                            type="checkbox"
+                            id="confirmCheck"
+                            required
+                            class="form-field mt-[1px] w-3 h-3 accent-[#17221f]"
+                        >
+
+                        <span class="text-[7.5px] leading-relaxed text-gray-600">
+                            I confirm that this information is accurate and I'm ready to commit to the bootcamp
+                            schedule. *
+                        </span>
+
+                    </label>
+
+
+                    <button
+                        type="submit"
+                        class="w-full h-8 mt-4
+                               bg-[#17221f] text-white
+                               text-[9px] font-bold
+                               rounded-lg
+                               flex items-center justify-center gap-1
+                               hover:bg-[#233029] transition-colors">
+
+                        Send my application
+                        <span aria-hidden="true">→</span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- SUCCESS VIEW -->
+            <div id="successView" class="hidden flex-col items-center text-center py-6">
+
+                <div class="w-10 h-10 rounded-full bg-[#c8f33d]
+                            flex items-center justify-center mb-4">
+                    <span class="text-sm">✓</span>
+                </div>
+
+                <small class="text-[7px] tracking-[2px] text-gray-400">
+                    APPLICATION RECEIVED
+                </small>
+
+                <h2 id="successName" class="text-xs font-bold mt-1">
+                    You're in!
+                </h2>
+
+                <p id="successTrack" class="text-[8px] text-gray-500 mt-2 max-w-[260px] leading-relaxed">
+                    Thanks for applying. We'll review your answers and contact you within 3 business days.
+                </p>
+
+                <button
+                    id="resetButton"
+                    type="button"
+                    class="mt-5 h-7 px-3
+                           border border-gray-200
+                           rounded-lg
+                           text-[8px] font-bold
+                           hover:border-gray-300 transition-colors">
+
+                    Submit another application
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
