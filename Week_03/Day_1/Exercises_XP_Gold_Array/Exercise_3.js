@@ -4,4 +4,4 @@ const newArray = arrayNum.map((num, i) => {
 
     return num * 2;
 })
-console.log(newArray)
+//i is index 

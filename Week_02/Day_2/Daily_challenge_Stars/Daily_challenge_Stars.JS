@@ -4,11 +4,12 @@ for (let i = 0; i < 6; i++) {
     console.log(result);
 }
 console.log("__________________________________________________")
-let x=""
-for (let i = 0; i <= 2; i++) {
-  
-  for (let j = 0; j <= 1; j++) {
-     x+="*"
-    console.log(x);
-  }
+for (let i = 1; i <= 6; i++) {
+    let result = "";
+
+    for (let j = 1; j <= i; j++) {
+        result += "*";
+    }
+
+    console.log(result);
 }

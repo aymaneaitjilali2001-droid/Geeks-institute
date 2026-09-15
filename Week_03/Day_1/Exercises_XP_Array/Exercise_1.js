@@ -4,6 +4,7 @@ return `${index+1}#choice is ${element}`
 
 })
 newcolors.forEach((element)=>console.log(element))
+
 function checkcolor (colors){
   if (colors.includes("Violet") ){
     console.log("Yeah")

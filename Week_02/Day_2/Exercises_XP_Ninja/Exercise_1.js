@@ -9,6 +9,7 @@ function createPerson(fullName, mass, height) {
         }
     };
 }
+
 function compareBMI(person1, person2) {
 
     
@@ -26,6 +27,8 @@ function compareBMI(person1, person2) {
     }
 }
 
+let person1 = createPerson("John", 80, 1.75);
+let person2 = createPerson("Mark", 70, 1.80);
 compareBMI(person1, person2);
 
 compareBMI(person1, person2);
