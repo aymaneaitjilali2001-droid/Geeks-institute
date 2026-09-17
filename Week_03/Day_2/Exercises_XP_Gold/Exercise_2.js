@@ -8,4 +8,7 @@ const promiseArr = arr.map(timesTwoAsync);
 Promise.all(promiseArr)
   .then(result => {
     console.log(result);
-  });
+  }); 
+
+
+
