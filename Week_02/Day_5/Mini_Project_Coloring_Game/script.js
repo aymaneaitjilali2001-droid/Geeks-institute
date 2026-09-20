@@ -17,8 +17,7 @@ const grid = document.getElementById("grid");
 let selectedColor = "black";
 let isDrawing = false;
 
-
-
+// Créer les couleurs
 colors.forEach(function(color) {
 
     const colorBox = document.createElement("div");
@@ -29,8 +28,7 @@ colors.forEach(function(color) {
 
     colorsContainer.appendChild(colorBox);
 
-
-   
+    // Choisir une couleur
     colorBox.addEventListener("click", function() {
 
         selectedColor = color;
@@ -39,8 +37,7 @@ colors.forEach(function(color) {
 
 });
 
-
-
+// Créer les 400 carrés
 for (let i = 0; i < 400; i++) {
 
     const square = document.createElement("div");
@@ -49,8 +46,7 @@ for (let i = 0; i < 400; i++) {
 
     grid.appendChild(square);
 
-
-
+    // Commencer à dessiner
     square.addEventListener("mousedown", function() {
 
         isDrawing = true;
@@ -59,10 +55,19 @@ for (let i = 0; i < 400; i++) {
 
     });
 
+    // Dessiner en passant sur les carrés
+    square.addEventListener("mouseover", function() {
 
+        if (isDrawing) {
+
+            square.style.backgroundColor = selectedColor;
+
+        }
+
+    });
 }
 
-
+// Arrêter de dessiner
 document.addEventListener("mouseup", function() {
 
     isDrawing = false;
