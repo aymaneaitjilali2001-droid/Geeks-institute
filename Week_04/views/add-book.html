@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ajouter un livre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="form-shell">
+      <div class="bg-white p-8 sm:p-10 form-card">
+        <a href="books.html" class="back-link">← Retour au catalogue</a>
+
+        <div class="mt-6 flex items-center gap-3">
+          <span class="brand-mark">+</span>
+          <div>
+            <p class="text-sm font-semibold text-indigo-600">CATALOGUE</p>
+            <h1 class="text-3xl font-bold form-heading">Ajouter un livre</h1>
+          </div>
+        </div>
+
+        <p class="text-gray-500 mt-3 mb-7">
+          Ajoutez un ouvrage et rendez-le disponible dans le catalogue.
+        </p>
+
+        <form id="bookForm" class="space-y-4">
+          <input
+            id="title"
+            placeholder="Titre"
+            required
+            class="w-full border p-3 rounded"
+          />
+
+          <input
+            id="isbn"
+            placeholder="ISBN"
+            required
+            class="w-full border p-3 rounded"
+          />
+
+          <input
+            id="publicationYear"
+            type="number"
+            placeholder="Année de publication"
+            class="w-full border p-3 rounded"
+          />
+
+          <input
+            id="quantity"
+            type="number"
+            placeholder="Quantité"
+            min="1"
+            required
+            class="w-full border p-3 rounded"
+          />
+
+          <select
+            id="author"
+            required
+            class="w-full border p-3 rounded"
+          >
+            <option value="">Sélectionnez un auteur</option>
+          </select>
+
+          <select
+            id="category"
+            required
+            class="w-full border p-3 rounded"
+          >
+            <option value="">Sélectionnez une catégorie</option>
+          </select>
+
+          <button class="w-full bg-indigo-600 text-white py-3 rounded-lg">
+            Ajouter
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        window.location.href = "login.html";
+      }
+
+      const headers = { Authorization: `Bearer ${token}` };
+
+      async function loadReferences() {
+        const [authorsResponse, categoriesResponse] = await Promise.all([
+          fetch("/backend-api/authors", { headers }),
+          fetch("/backend-api/categories", { headers }),
+        ]);
+
+        if (!authorsResponse.ok || !categoriesResponse.ok) {
+          throw new Error("Impossible de charger les auteurs et catégories");
+        }
+
+        const [authors, categories] = await Promise.all([
+          authorsResponse.json(),
+          categoriesResponse.json(),
+        ]);
+
+        populateSelect("author", "Sélectionnez un auteur", authors);
+        populateSelect("category", "Sélectionnez une catégorie", categories);
+      }
+
+      function populateSelect(id, placeholder, items) {
+        const select = document.getElementById(id);
+        select.innerHTML = `<option value="">${placeholder}</option>`;
+        items.forEach((item) => {
+          const option = new Option(item.name, item._id);
+          select.add(option);
+        });
+      }
+
+      document
+        .getElementById("bookForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const quantity = Number(document.getElementById("quantity").value);
+
+          const book = {
+            title: document.getElementById("title").value,
+
+            isbn: document.getElementById("isbn").value,
+
+            publicationYear: Number(
+              document.getElementById("publicationYear").value,
+            ),
+
+            quantity,
+
+            author: document.getElementById("author").value,
+
+            category: document.getElementById("category").value,
+          };
+
+          const response = await fetch("/backend-api/books", {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+
+            body: JSON.stringify(book),
+          });
+
+          if (response.ok) {
+            window.location.href = "books.html";
+          } else {
+            const data = await response.json();
+            alert(data.message || "Impossible d’ajouter le livre");
+          }
+        });
+
+      loadReferences().catch((error) => {
+        alert(error.message);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Auteurs | Library System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-shell">
+    <nav class="app-nav">
+      <a class="brand" href="librarian.html">▤ Library System</a>
+      <div class="nav-links">
+        <a href="books.html">Livres</a
+        ><a class="active" href="authors.html">Auteurs</a
+        ><a href="categories.html">Catégories</a
+        ><a href="borrowings.html">Emprunts</a
+        ><a  href="users.html">Utilisateurs</a>
+        <button type="button" data-logout class="danger-button" onclick="logout()">
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+    <main class="workspace">
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow">COLLECTION</span>
+          <h1>Auteurs</h1>
+          <p>Centralisez les personnes derrière vos ouvrages.</p>
+        </div>
+      </header>
+      <form id="form" class="data-form two-columns">
+        <input id="name" required placeholder="Nom de l'auteur" /><input
+          id="biography"
+          placeholder="Courte biographie"
+        /><button>Ajouter</button>
+      </form>
+      <section id="list" class="collection-grid"></section>
+    </main>
+    <script src="role-access.js"></script>
+    <script>
+    const token = localStorage.getItem("token");
+
+if (!token) {
+  location.href = "login.html";
+}
+
+const headers = {
+  "Content-Type": "application/json",
+  Authorization: `Bearer ${token}`,
+};
+
+const list = document.getElementById("list");
+const form = document.getElementById("form");
+const nameInput = document.getElementById("name");
+const biographyInput = document.getElementById("biography");
+
+
+// ==============================
+// Échapper le HTML
+// ==============================
+
+const esc = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;",
+      })[c]
+  );
+
+
+// ==============================
+// Charger les auteurs
+// ==============================
+
+async function load() {
+  const response = await fetch("/backend-api/authors", {
+    headers,
+  });
+
+  if (response.status === 401) {
+    localStorage.removeItem("token");
+    location.href = "login.html";
+    return;
+  }
+
+  const data = await response.json();
+
+  console.log("Auteurs :", data);
+
+  list.innerHTML =
+    data
+      .map(
+        (author) => `
+          <article class="list-card">
+            <span class="status">AUTEUR</span>
+
+            <h2 style="margin-top:13px">
+              ${esc(author.name)}
+            </h2>
+
+            <p>
+              ${esc(
+                author.biography ||
+                  "Aucune biographie renseignée"
+              )}
+            </p>
+
+            <button
+              class="danger-button"
+              onclick="removeItem('${author._id}')"
+            >
+              Supprimer
+            </button>
+          </article>
+        `
+      )
+      .join("") || "<p>Aucun auteur.</p>";
+}
+
+
+// ==============================
+// Ajouter un auteur
+// ==============================
+
+form.onsubmit = async (e) => {
+  e.preventDefault();
+
+  const data = {
+    name: nameInput.value.trim(),
+    biography: biographyInput.value.trim(),
+  };
+
+  console.log("========== DEBUG ==========");
+  console.log("TOKEN :", token);
+  console.log("DATA :", data);
+
+  const response = await fetch("/backend-api/authors", {
+    method: "POST",
+    headers,
+    body: JSON.stringify(data),
+  });
+
+  console.log("STATUS :", response.status);
+
+  const result = await response.json();
+
+  console.log("RÉPONSE SERVEUR :", result);
+
+  if (!response.ok) {
+    alert(
+      result.message ||
+        "Erreur lors de la création de l'auteur"
+    );
+    return;
+  }
+
+  // Vider le formulaire
+  form.reset();
+
+  // Recharger la liste
+  await load();
+};
+
+
+// ==============================
+// Supprimer un auteur
+// ==============================
+
+async function removeItem(id) {
+  if (!confirm("Supprimer cet auteur ?")) {
+    return;
+  }
+
+  const response = await fetch(
+    "/backend-api/authors/" + id,
+    {
+      method: "DELETE",
+      headers,
+    }
+  );
+
+  if (response.status === 401) {
+    localStorage.removeItem("token");
+    location.href = "login.html";
+    return;
+  }
+
+  if (!response.ok) {
+    const result = await response.json();
+
+    alert(
+      result.message ||
+        "Erreur lors de la suppression"
+    );
+
+    return;
+  }
+
+  await load();
+}
+
+
+// ==============================
+// Charger les auteurs au démarrage
+// ==============================
+
+load();
+    </script>
+  </body>
+</html>

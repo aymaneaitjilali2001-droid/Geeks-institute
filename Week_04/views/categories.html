@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Catégories | Library System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-shell">
+    <nav class="app-nav">
+      <a class="brand" href="librarian.html">▤ Library System</a>
+      <div class="nav-links">
+        <a href="books.html">Livres</a><a href="authors.html">Auteurs</a
+        ><a class="active" href="categories.html">Catégories</a
+        ><a href="borrowings.html">Emprunts</a
+        ><a  href="users.html">Utilisateurs</a>
+        <button type="button" data-logout class="danger-button" onclick="logout()">
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+    <main class="workspace">
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow">ORGANISATION</span>
+          <h1>Catégories</h1>
+          <p>Classez les livres pour faciliter leur découverte.</p>
+        </div>
+      </header>
+      <form id="form" class="data-form two-columns">
+        <input id="name" required placeholder="Nom de la catégorie" /><input
+          id="description"
+          placeholder="Description"
+        /><button>Ajouter</button>
+      </form>
+      <section id="list" class="collection-grid"></section>
+    </main>
+    <script src="role-access.js"></script>
+ <script>
+  // ==============================
+  // Authentification
+  // ==============================
+
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    location.href = "login.html";
+  }
+
+  requireRole("admin", "librarian").then(configureNavigation);
+
+
+  // ==============================
+  // Éléments HTML
+  // ==============================
+
+  const form = document.getElementById("form");
+  const nameInput = document.getElementById("name");
+  const descriptionInput = document.getElementById("description");
+  const list = document.getElementById("list");
+
+
+  // ==============================
+  // Headers
+  // ==============================
+
+  const headers = {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+
+
+  // ==============================
+  // Protection HTML
+  // ==============================
+
+  const esc = (value) =>
+    String(value ?? "").replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;",
+        })[c]
+    );
+
+
+  // ==============================
+  // Charger les catégories
+  // ==============================
+
+  async function load() {
+    const response = await fetch(
+      "/backend-api/categories",
+      {
+        headers,
+      }
+    );
+
+    console.log(
+      "GET categories :",
+      response.status
+    );
+
+    // Token invalide ou expiré
+    if (response.status === 401) {
+      localStorage.removeItem("token");
+      location.href = "login.html";
+      return;
+    }
+
+    const data = await response.json();
+
+    console.log("Catégories :", data);
+
+    list.innerHTML =
+      data
+        .map(
+          (category) => `
+            <article class="list-card">
+
+              <span class="status">
+                CATÉGORIE
+              </span>
+
+              <h2 style="margin-top:13px">
+                ${esc(category.name)}
+              </h2>
+
+              <p>
+                ${esc(
+                  category.description ||
+                    "Aucune description"
+                )}
+              </p>
+
+              <button
+                class="danger-button"
+                onclick="del('${category._id}')"
+              >
+                Supprimer
+              </button>
+
+            </article>
+          `
+        )
+        .join("") || "<p>Aucune catégorie.</p>";
+  }
+
+
+  // ==============================
+  // Ajouter une catégorie
+  // ==============================
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+
+    const data = {
+      name: nameInput.value.trim(),
+      description: descriptionInput.value.trim(),
+    };
+
+    console.log("========== AJOUT CATÉGORIE ==========");
+    console.log("TOKEN :", token);
+    console.log("DATA :", data);
+
+
+    const response = await fetch(
+      "/backend-api/categories",
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify(data),
+      }
+    );
+
+
+    console.log(
+      "POST categories :",
+      response.status
+    );
+
+
+    const result = await response.json();
+
+    console.log(
+      "Réponse serveur :",
+      result
+    );
+
+
+    // Vérifier l'erreur
+    if (!response.ok) {
+
+      if (response.status === 401) {
+        localStorage.removeItem("token");
+        location.href = "login.html";
+        return;
+      }
+
+      alert(
+        result.message ||
+          "Erreur lors de la création de la catégorie"
+      );
+
+      return;
+    }
+
+
+    // Vider le formulaire
+    form.reset();
+
+
+    // Recharger la liste
+    await load();
+  };
+
+
+  // ==============================
+  // Supprimer une catégorie
+  // ==============================
+
+  async function del(id) {
+
+    if (!confirm("Supprimer cette catégorie ?")) {
+      return;
+    }
+
+
+    const response = await fetch(
+      "/backend-api/categories/" + id,
+      {
+        method: "DELETE",
+        headers,
+      }
+    );
+
+
+    console.log(
+      "DELETE category :",
+      response.status
+    );
+
+
+    if (response.status === 401) {
+      localStorage.removeItem("token");
+      location.href = "login.html";
+      return;
+    }
+
+
+    if (!response.ok) {
+
+      const result = await response.json();
+
+      alert(
+        result.message ||
+          "Erreur lors de la suppression"
+      );
+
+      return;
+    }
+
+
+    // Recharger la liste
+    await load();
+  }
+
+
+  // ==============================
+  // Chargement initial
+  // ==============================
+
+  load();
+</script>
+  </body>
+</html>

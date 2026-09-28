@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Livres | Library System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-shell">
+    <nav class="app-nav">
+      <a class="brand" href="librarian.html">▤ Library System</a>
+      <div class="nav-links">
+        <a class="active" href="books.html">Livres</a
+        ><a href="authors.html">Auteurs</a
+        ><a href="categories.html">Catégories</a
+        ><a href="borrowings.html">Emprunts</a
+        ><a href="users.html">Utilisateurs</a>
+        <button id="logoutBtn" data-logout class="danger-button">Déconnexion</button>
+      </div>
+    </nav>
+    <main class="workspace">
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow">CATALOGUE</span>
+          <h1>Vos livres</h1>
+          <p>Retrouvez votre collection, son état et sa disponibilité.</p>
+        </div>
+        <button
+          id="addBookBtn"
+          class="primary-action"
+          style="width: auto; padding: 0.78rem 1.1rem"
+        >
+          + Ajouter un livre
+        </button>
+      </header>
+      <section class="list-card" style="margin-bottom: 22px">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Rechercher par titre ou ISBN…"
+          style="width: 100%; padding: 0.85rem 1rem"
+        />
+        <p id="booksCount"></p>
+      </section>
+      <section id="booksContainer" class="collection-grid"></section>
+    </main>
+    <script src="role-access.js"></script>
+    <script>
+      const token = localStorage.getItem("token");
+      if (!token) location.href = "login.html";
+      requireRole("admin", "librarian").then(configureNavigation);
+      const container = document.getElementById("booksContainer"),
+        count = document.getElementById("booksCount"),
+        search = document.getElementById("searchInput");
+      let books = [];
+      const headers = { Authorization: `Bearer ${token}` };
+      document.getElementById("addBookBtn").onclick = () =>
+        (location.href = "add-book.html");
+      document.getElementById("logoutBtn").onclick = () => {
+        localStorage.removeItem("token");
+        location.href = "login.html";
+      };
+      const esc = (v) =>
+        String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[c],
+        );
+      function display(list) {
+        count.textContent = `${list.length} livre${list.length > 1 ? "s" : ""} affiché${list.length > 1 ? "s" : ""}`;
+        container.innerHTML =
+          list
+            .map(
+              (book) =>
+                `<article class="list-card"><span class="status">${book.availableQuantity}/${book.quantity} disponibles</span><h2 style="margin-top:13px">${esc(book.title)}</h2><p>ISBN · ${esc(book.isbn)}</p><p>${esc(book.author?.name || "Auteur non renseigné")} · ${esc(book.category?.name || "Sans catégorie")}</p><div style="display:flex;gap:15px"><button class="danger-button" onclick="editBook('${book._id}')">Modifier</button><button class="danger-button" onclick="deleteBook('${book._id}')">Supprimer</button></div></article>`,
+            )
+            .join("") || "<p>Aucun livre dans le catalogue.</p>";
+      }
+      async function load() {
+        try {
+          const r = await fetch("/backend-api/books", { headers });
+          if (r.status === 401) {
+            localStorage.removeItem("token");
+            location.href = "login.html";
+            return;
+          }
+          if (!r.ok) throw Error();
+          books = await r.json();
+          display(books);
+        } catch {
+          container.innerHTML = "<p>Impossible de charger le catalogue.</p>";
+        }
+      }
+      search.oninput = () => {
+        const q = search.value.toLowerCase();
+        display(
+          books.filter(
+            (b) =>
+              b.title.toLowerCase().includes(q) ||
+              b.isbn.toLowerCase().includes(q),
+          ),
+        );
+      };
+      async function deleteBook(id) {
+        if (!confirm("Supprimer ce livre ?")) return;
+        const r = await fetch("/backend-api/books/" + id, {
+          method: "DELETE",
+          headers,
+        });
+        if (r.ok) load();
+        else alert("Suppression impossible.");
+      }
+      function editBook(id) {
+        location.href = `edit-book.html?id=${id}`;
+      }
+      load();
+    </script>
+  </body>
+</html>

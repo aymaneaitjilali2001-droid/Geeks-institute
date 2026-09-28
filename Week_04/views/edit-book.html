@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modifier un livre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="form-shell">
+      <div class="bg-white p-8 sm:p-10 form-card">
+        <a href="books.html" class="back-link">← Retour au catalogue</a>
+
+        <div class="mt-6 flex items-center gap-3">
+          <span class="brand-mark">✎</span>
+          <div>
+            <p class="text-sm font-semibold text-indigo-600">CATALOGUE</p>
+            <h1 class="text-3xl font-bold form-heading">Modifier le livre</h1>
+          </div>
+        </div>
+
+        <p class="text-gray-500 mt-3 mb-7">
+          Mettez à jour les informations de cet ouvrage.
+        </p>
+
+        <form id="bookForm" class="space-y-4">
+          <input id="title" required class="w-full border p-3 rounded" />
+
+          <input id="isbn" required class="w-full border p-3 rounded" />
+
+          <input
+            id="publicationYear"
+            type="number"
+            class="w-full border p-3 rounded"
+          />
+
+          <input
+            id="quantity"
+            type="number"
+            min="0"
+            required
+            class="w-full border p-3 rounded"
+          />
+
+          <select
+            id="author"
+            required
+            class="w-full border p-3 rounded"
+          >
+            <option value="">Sélectionnez un auteur</option>
+          </select>
+
+          <select
+            id="category"
+            required
+            class="w-full border p-3 rounded"
+          >
+            <option value="">Sélectionnez une catégorie</option>
+          </select>
+
+          <button class="w-full bg-indigo-600 text-white py-3 rounded-lg">
+            Enregistrer
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const token = localStorage.getItem("token");
+
+      if (!token) {
+        window.location.href = "login.html";
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+
+      const headers = { Authorization: `Bearer ${token}` };
+
+      async function loadReferences() {
+        const [authorsResponse, categoriesResponse] = await Promise.all([
+          fetch("/backend-api/authors", { headers }),
+          fetch("/backend-api/categories", { headers }),
+        ]);
+
+        if (!authorsResponse.ok || !categoriesResponse.ok) {
+          throw new Error("Impossible de charger les auteurs et catégories");
+        }
+
+        const [authors, categories] = await Promise.all([
+          authorsResponse.json(),
+          categoriesResponse.json(),
+        ]);
+
+        populateSelect("author", "Sélectionnez un auteur", authors);
+        populateSelect("category", "Sélectionnez une catégorie", categories);
+      }
+
+      function populateSelect(id, placeholder, items) {
+        const select = document.getElementById(id);
+        select.innerHTML = `<option value="">${placeholder}</option>`;
+        items.forEach((item) => {
+          const option = new Option(item.name, item._id);
+          select.add(option);
+        });
+      }
+
+      async function getBook() {
+        const response = await fetch(`/backend-api/books/${id}`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        const book = await response.json();
+
+        document.getElementById("title").value = book.title;
+        document.getElementById("isbn").value = book.isbn;
+        document.getElementById("publicationYear").value =
+          book.publicationYear || "";
+        document.getElementById("quantity").value = book.quantity;
+        document.getElementById("author").value =
+          book.author?._id || book.author;
+        document.getElementById("category").value =
+          book.category?._id || book.category;
+      }
+
+      document
+        .getElementById("bookForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const data = {
+            title: document.getElementById("title").value,
+
+            isbn: document.getElementById("isbn").value,
+
+            publicationYear: Number(
+              document.getElementById("publicationYear").value,
+            ),
+
+            quantity: Number(document.getElementById("quantity").value),
+
+            author: document.getElementById("author").value,
+
+            category: document.getElementById("category").value,
+          };
+
+          const response = await fetch(`/backend-api/books/${id}`, {
+            method: "PUT",
+
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+
+            body: JSON.stringify(data),
+          });
+
+          if (response.ok) {
+            window.location.href = "books.html";
+          } else {
+            const result = await response.json();
+            alert(result.message || "Impossible de modifier le livre");
+          }
+        });
+
+      async function init() {
+        try {
+          await loadReferences();
+          await getBook();
+        } catch (error) {
+          alert(error.message || "Impossible de charger le livre");
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>

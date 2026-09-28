@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Emprunts | Library System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-shell">
+    <nav class="app-nav">
+      <a class="brand" href="librarian.html">▤ Library System</a>
+      <div class="nav-links">
+        <a href="books.html">Livres</a><a href="authors.html">Auteurs</a
+        ><a href="categories.html">Catégories</a
+        ><a class="active" href="borrowings.html">Emprunts</a>
+        <button type="button" data-logout class="danger-button" onclick="logout()">
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+    <main class="workspace">
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow">CIRCULATION</span>
+          <h1>Emprunts</h1>
+          <p>Enregistrez les prêts des utilisateurs ayant le rôle membre.</p>
+        </div>
+      </header>
+      <form id="form" class="data-form">
+        <select id="book" required>
+          <option value="">Sélectionnez un livre disponible</option>
+        </select>
+        <select
+          id="user"
+          required
+        >
+          <option value="">Sélectionnez un membre</option>
+        </select>
+        <input id="dueDate" type="date" required /><button>
+          Enregistrer
+        </button>
+      </form>
+      <section id="list" class="borrowing-list"></section>
+    </main>
+    <script src="role-access.js"></script>
+    <script>
+      const token = localStorage.getItem("token");
+      if (!token) location.href = "login.html";
+      requireRole("admin", "librarian").then(configureNavigation);
+      const headers = {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        list = document.getElementById("list"),
+        bookSelect = document.getElementById("book"),
+        userSelect = document.getElementById("user"),
+        dueDateInput = document.getElementById("dueDate"),
+        esc = (v) =>
+          String(v ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;",
+              })[c],
+          );
+      async function load() {
+        const r = await fetch("/backend-api/borrowings", { headers });
+        if (r.status === 401) return (location.href = "login.html");
+        const d = await r.json();
+        list.innerHTML =
+          d
+            .map(
+              (b) =>
+                `<article class="list-card borrowing-card"><div><span class="status">${esc(b.status)}</span><h2 style="margin-top:10px">${esc(b.book?.title || "Livre")}</h2><p>Lecteur · ${esc(b.user?.username || "Non renseigné")}</p><p>${esc(b.user?.email || "")}</p><p>Échéance · ${new Date(b.dueDate).toLocaleDateString("fr-FR")}</p></div><div>${b.status !== "returned" ? `<button class="return-button" onclick="returnBook('${b._id}')">Retourner</button>` : ""}<button class="danger-button" onclick="del('${b._id}')">Supprimer</button></div></article>`,
+            )
+            .join("") || "<p>Aucun emprunt.</p>";
+      }
+      async function loadBorrowingChoices() {
+        const [booksResponse, usersResponse] = await Promise.all([
+          fetch("/backend-api/books", { headers }),
+          fetch("/backend-api/users?role=member", { headers }),
+        ]);
+
+        if (!booksResponse.ok || !usersResponse.ok) {
+          return;
+        }
+
+        const books = await booksResponse.json();
+        const users = await usersResponse.json();
+        bookSelect.innerHTML =
+          '<option value="">Sélectionnez un livre disponible</option>' +
+          books
+            .filter((item) => item.availableQuantity > 0)
+            .map(
+              (item) =>
+                `<option value="${item._id}">${esc(item.title)} (${item.availableQuantity} disponible${item.availableQuantity > 1 ? "s" : ""})</option>`,
+            )
+            .join("");
+        userSelect.innerHTML =
+          '<option value="">Sélectionnez un membre</option>' +
+          users
+            .map(
+              (item) =>
+                `<option value="${item._id}">${esc(item.username)} — ${esc(item.email)}</option>`,
+            )
+            .join("");
+      }
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const r = await fetch("/backend-api/borrowings", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            book: bookSelect.value,
+            user: userSelect.value,
+            dueDate: dueDateInput.value,
+          }),
+        });
+        if (!r.ok) return alert((await r.json()).message);
+        e.target.reset();
+        load();
+        loadBorrowingChoices();
+      };
+      async function returnBook(id) {
+        const r = await fetch("/backend-api/borrowings/" + id + "/return", {
+          method: "PUT",
+          headers,
+        });
+        if (!r.ok) alert((await r.json()).message);
+        load();
+      }
+      async function del(id) {
+        if (confirm("Supprimer cet emprunt ?")) {
+          await fetch("/backend-api/borrowings/" + id, {
+            method: "DELETE",
+            headers,
+          });
+          load();
+        }
+      }
+      dueDateInput.min = new Date().toISOString().split("T")[0];
+      load();
+      loadBorrowingChoices();
+    </script>
+  </body>
+</html>

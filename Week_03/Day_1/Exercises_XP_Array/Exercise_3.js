@@ -3,11 +3,16 @@ const fruits = ["apple", "orange"];
 const vegetables = ["carrot", "potato"];
 
 const result = ['bread', ...vegetables, 'chicken', ...fruits];
-console.log(result);
+
+// Expected output:
+// ["bread", "carrot", "potato", "chicken", "apple", "orange"]
 
 const country = "USA";
-console.log([...country]);
 
+// Expected output:
+// ["U", "S", "A"]
 
 let newArray = [...[,,]];
-console.log(newArray);
+
+// Expected output:
+// [undefined, undefined]

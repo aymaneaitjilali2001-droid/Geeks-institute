@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Utilisateurs | Library System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-shell">
+    <nav class="app-nav">
+      <a class="brand" href="admin.html">▤ Library System · Admin</a>
+      <div class="nav-links">
+        <a href="books.html">Livres</a>
+        <a href="authors.html">Auteurs</a>
+        <a href="categories.html">Catégories</a>
+        <a href="borrowings.html">Emprunts</a>
+        <a class="active" data-users-link href="users.html">Utilisateurs</a>
+        <button type="button" data-logout onclick="logout()" class="danger-button">
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+    <main class="workspace">
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow">ADMINISTRATION</span>
+          <h1>Utilisateurs</h1>
+          <p>Gérez les rôles des comptes de la bibliothèque.</p>
+        </div>
+      </header>
+      <section id="list" class="collection-grid"></section>
+    </main>
+    <script src="role-access.js"></script>
+    <script>
+      const esc = (v) =>
+        String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[c],
+        );
+      (async () => {
+        const currentUser = await requireRole("admin");
+        if (!currentUser) return;
+        const headers = {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        };
+        async function load() {
+          const r = await fetch("/backend-api/users", { headers });
+          const users = await r.json();
+          document.getElementById("list").innerHTML =
+            users
+              .map(
+                (u) =>
+                  `<article class="list-card"><span class="status">${esc(u.role)}</span><h2 style="margin-top:13px">${esc(u.username)}</h2><p>${esc(u.email)}</p><label style="display:grid;gap:7px;margin-top:15px;font-size:.8rem">Rôle<select onchange="changeRole('${u._id}',this.value)" style="padding:.55rem;border:1px solid #e7eaf0;border-radius:7px"><option value="member" ${u.role === "member" ? "selected" : ""}>Member</option><option value="librarian" ${u.role === "librarian" ? "selected" : ""}>Librarian</option><option value="admin" ${u.role === "admin" ? "selected" : ""}>Admin</option></select></label></article>`,
+              )
+              .join("") || "<p>Aucun utilisateur.</p>";
+        }
+        window.changeRole = async (id, role) => {
+          const r = await fetch("/backend-api/users/" + id + "/role", {
+            method: "PUT",
+            headers,
+            body: JSON.stringify({ role }),
+          });
+          if (!r.ok) alert((await r.json()).message);
+          load();
+        };
+        load();
+      })();
+    </script>
+  </body>
+</html>

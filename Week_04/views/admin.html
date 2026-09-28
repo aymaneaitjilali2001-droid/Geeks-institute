@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Administration | Library System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-shell">
+    <nav class="app-nav">
+      <span class="brand">▤ Library System · Admin</span>
+      <div class="nav-links">
+        <a href="books.html">Livres</a>
+        <a href="authors.html">Auteurs</a>
+        <a href="categories.html">Catégories</a>
+        <a href="borrowings.html">Emprunts</a>
+        <a data-users-link href="users.html">Utilisateurs</a>
+        <button type="button" data-logout class="danger-button" onclick="logout()">
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+    <main class="workspace">
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow">ADMINISTRATION</span>
+          <h1>Centre de pilotage</h1>
+          <p>
+            Gérez l'ensemble des données et des opérations de la bibliothèque.
+          </p>
+        </div>
+      </header>
+      <section class="collection-grid">
+        <a class="list-card" href="books.html"
+          ><h2>Livres</h2>
+          <p>Catalogue et disponibilité</p></a
+        ><a class="list-card" href="authors.html"
+          ><h2>Auteurs</h2>
+          <p>Référentiel des auteurs</p></a
+        ><a class="list-card" href="categories.html"
+          ><h2>Catégories</h2>
+          <p>Organisation du catalogue</p></a
+        ><a class="list-card" href="users.html"
+          ><h2>Utilisateurs</h2>
+          <p>Comptes et rôles des lecteurs</p></a
+        ><a class="list-card" href="borrowings.html"
+          ><h2>Emprunts</h2>
+          <p>Suivi des prêts</p></a
+        >
+      </section>
+    </main>
+    <script src="role-access.js"></script>
+    <script>
+      
+      requireRole("admin");
+        const token = localStorage.getItem("token");
+        console.log(token)
+    </script>
+  </body>
+</html>

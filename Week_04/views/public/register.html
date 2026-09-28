@@ -1,0 +1,152 @@
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Créer un compte | Library System</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+
+  <body class="auth-page">
+    <section class="auth-frame">
+      <aside
+        class="auth-art"
+        aria-label="Illustration d'une bibliothèque"
+        style="
+          background-image: url('/images/login.png');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+        "
+      >
+        <span class="art-kicker">● YOUR READING SPACE</span>
+
+        <p class="art-copy">
+          Créez votre accès et commencez à faire grandir votre catalogue dès
+          aujourd’hui.
+        </p>
+      </aside>
+
+      <main class="auth-panel">
+        <div class="auth-content">
+          <div class="auth-logo">
+            <span>▤</span> Library System
+          </div>
+
+          <h1 class="auth-title">Créer un compte</h1>
+
+          <p class="auth-subtitle">
+            Rejoignez votre espace de gestion de bibliothèque.
+          </p>
+
+          <form id="registerForm" class="auth-actions">
+            <label>
+              Nom d'utilisateur
+              <input
+                id="username"
+                type="text"
+                placeholder="Votre nom"
+                required
+              />
+            </label>
+
+            <label>
+              E-mail
+              <input
+                id="email"
+                type="email"
+                placeholder="nom@exemple.com"
+                required
+              />
+            </label>
+
+            <label>
+              Mot de passe
+              <input
+                id="password"
+                type="password"
+                placeholder="8 caractères minimum"
+                required
+              />
+            </label>
+
+            <label>
+              Confirmer le mot de passe
+              <input
+                id="confirmPassword"
+                type="password"
+                placeholder="••••••••"
+                required
+              />
+            </label>
+
+            <button type="submit" class="primary-action">
+              Créer mon compte
+            </button>
+          </form>
+
+          <p id="message" aria-live="polite"></p>
+
+          <p class="auth-footnote">
+            Vous avez déjà un compte ?
+            <a href="login.html">Se connecter</a>
+          </p>
+        </div>
+      </main>
+    </section>
+
+    <script>
+      const form = document.getElementById("registerForm");
+      const message = document.getElementById("message");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (password.value !== confirmPassword.value) {
+          message.textContent =
+            "Les mots de passe ne correspondent pas.";
+          message.style.color = "#dc4960";
+          return;
+        }
+
+        try {
+          const response = await fetch("/backend-api/auth/register", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              username: username.value,
+              email: email.value,
+              password: password.value,
+              password_confirmation: confirmPassword.value,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            message.textContent =
+              data.message || "Inscription impossible";
+            message.style.color = "#dc4960";
+            return;
+          }
+
+          message.textContent =
+            "Compte créé. Redirection vers la connexion…";
+          message.style.color = "#18a878";
+
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1000);
+        } catch {
+          message.textContent =
+            "Erreur de connexion au serveur";
+          message.style.color = "#dc4960";
+        }
+      });
+    </script>
+  </body>
+</html>
+

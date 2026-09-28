@@ -1,0 +1,281 @@
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion | Library System</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+
+  <body class="auth-page">
+    <section class="auth-frame">
+      <aside
+        class="auth-art"
+        aria-label="Illustration d'une bibliothèque"
+        style="
+          background-image: url('../images/login.png');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+        "
+      >
+        <span class="art-kicker">● KNOWLEDGE IN BLOOM</span>
+
+        <p class="art-copy">
+          Un espace calme pour cultiver les idées, organiser les collections et
+          suivre chaque lecture.
+        </p>
+      </aside>
+
+      <main class="auth-panel">
+        <div class="auth-content">
+
+          <div class="auth-logo">
+            <span>▤</span> Library System
+          </div>
+
+          <h1 class="auth-title">Connectez-vous</h1>
+
+          <p class="auth-subtitle">
+            Bienvenue ! Accédez à votre espace bibliothèque.
+          </p>
+
+          <div class="auth-divider">
+            connexion par e-mail
+          </div>
+
+          <form id="loginForm" class="auth-actions">
+
+            <label>
+              E-mail
+              <input
+                id="email"
+                type="email"
+                placeholder="nom@exemple.com"
+                required
+              />
+            </label>
+
+            <label>
+              Mot de passe
+              <input
+                id="password"
+                type="password"
+                placeholder="••••••••"
+                required
+              />
+            </label>
+
+            <button type="submit" class="primary-action">
+              Se connecter
+            </button>
+
+          </form>
+
+          <p id="message" aria-live="polite"></p>
+
+          <p class="auth-footnote">
+            Nouveau sur la plateforme ?
+            <a href="register.html">Créer un compte</a>
+          </p>
+
+        </div>
+      </main>
+    </section>
+
+    <script>
+      // ==============================
+      // Récupération des éléments HTML
+      // ==============================
+
+      const loginForm = document.getElementById("loginForm");
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const message = document.getElementById("message");
+
+
+      // ==============================
+      // Connexion
+      // ==============================
+
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        // Nettoyer le message précédent
+        message.textContent = "";
+        message.style.color = "";
+
+
+        // ==============================
+        // Récupérer les valeurs
+        // ==============================
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+
+        // ==============================
+        // Vérification côté frontend
+        // ==============================
+
+        if (!email || !password) {
+          message.textContent =
+            "Veuillez remplir tous les champs.";
+
+          message.style.color = "#dc4960";
+
+          return;
+        }
+
+
+        try {
+
+          // ==============================
+          // Envoyer la requête au backend
+          // ==============================
+
+          const response = await fetch(
+            "/backend-api/auth/login",
+            {
+              method: "POST",
+
+              headers: {
+                "Content-Type": "application/json",
+              },
+
+              body: JSON.stringify({
+                email: email,
+                password: password,
+              }),
+            }
+          );
+
+
+          // ==============================
+          // Lire la réponse
+          // ==============================
+
+          const data = await response.json();
+
+          console.log("Status :", response.status);
+          console.log("Réponse backend :", data);
+
+
+          // ==============================
+          // Vérifier les erreurs
+          // ==============================
+
+          if (!response.ok) {
+
+            message.textContent =
+              data.message || "Connexion impossible.";
+
+            message.style.color = "#dc4960";
+
+            return;
+          }
+
+
+          // ==============================
+          // Vérifier le token
+          // ==============================
+
+          console.log("Token reçu :", data.token);
+
+          if (!data.token) {
+
+            console.error(
+              "Aucun token reçu du backend.",
+              data
+            );
+
+            message.textContent =
+              "Le serveur n'a pas envoyé de token.";
+
+            message.style.color = "#dc4960";
+
+            return;
+          }
+
+
+          // ==============================
+          // Enregistrer le token
+          // ==============================
+
+          localStorage.setItem(
+            "token",
+            data.token
+          );
+
+          console.log(
+            "Token enregistré :",
+            localStorage.getItem("token")
+          );
+
+
+          // ==============================
+          // Vérifier l'utilisateur
+          // ==============================
+
+          if (!data.user || !data.user.role) {
+
+            console.error(
+              "Utilisateur ou rôle manquant :",
+              data
+            );
+
+            message.textContent =
+              "Les informations utilisateur sont incomplètes.";
+
+            message.style.color = "#dc4960";
+
+            return;
+          }
+
+
+          // ==============================
+          // Redirection selon le rôle
+          // ==============================
+
+          const destinations = {
+            admin: "admin.html",
+            librarian: "librarian.html",
+            member: "member.html",
+          };
+
+          const destination =
+            destinations[data.user.role] || "member.html";
+
+
+          console.log(
+            "Rôle :",
+            data.user.role
+          );
+
+          console.log(
+            "Redirection vers :",
+            destination
+          );
+
+
+          // Petite pause pour voir les logs
+          // pendant le développement
+          window.location.href = destination;
+
+        } catch (error) {
+
+          console.error(
+            "Erreur de connexion :",
+            error
+          );
+
+          message.textContent =
+            "Erreur de connexion au serveur.";
+
+          message.style.color = "#dc4960";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Espace bibliothécaire | Library System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="page-shell">
+    <nav class="app-nav">
+      <span class="brand">▤ Library System · Bibliothécaire</span>
+      <div class="nav-links">
+        <a href="books.html">Livres</a>
+        <a href="authors.html">Auteurs</a>
+        <a href="categories.html">Catégories</a>
+        <a href="borrowings.html">Emprunts</a>
+        <button type="button" data-logout class="danger-button" onclick="logout()">
+          Déconnexion
+        </button>
+      </div>
+    </nav>
+    <main class="workspace">
+      <header class="page-heading">
+        <div>
+          <span class="eyebrow">OPÉRATIONS</span>
+          <h1>Espace bibliothécaire</h1>
+          <p>Gérez la collection, les lecteurs et les emprunts du quotidien.</p>
+        </div>
+      </header>
+      <section class="collection-grid">
+        <a class="list-card" href="books.html"
+          ><h2>Livres</h2>
+          <p>Ajouter et mettre à jour le catalogue</p></a
+        ><a class="list-card" href="authors.html"
+          ><h2>Auteurs</h2>
+          <p>Enrichir le référentiel</p></a
+        ><a class="list-card" href="categories.html"
+          ><h2>Catégories</h2>
+          <p>Classer les ouvrages</p></a
+        ><a class="list-card" href="borrowings.html"
+          ><h2>Emprunts</h2>
+          <p>Enregistrer les prêts et retours</p></a
+        >
+      </section>
+    </main>
+    <script src="role-access.js"></script>
+    <script>
+      requireRole("librarian");
+    </script>
+  </body>
+</html>
