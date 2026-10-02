@@ -3,11 +3,18 @@ FROM language;
 UPDATE film
 SET language_id = 2
 WHERE film_id IN (1, 2, 3);
-SELECT *
-FROM customer;
---The customer table has foreign keys referencing the store and address tables. When inserting a customer, the store_id and address_id values must already exist in those tables.
+-- A customer is linked to an existing store and address through foreign keys.
+SELECT c.customer_id,
+    c.first_name,
+    c.last_name,
+    c.store_id,
+    c.address_id,
+    s.store_id AS linked_store_id,
+    a.address AS linked_address
+FROM customer AS c
+    JOIN store AS s ON s.store_id = c.store_id
+    JOIN address AS a ON a.address_id = c.address_id;
 DROP TABLE customer_review;
---It is an easy step if no other tables depend on customer_review. We can use DROP TABLE customer_review;.
 SELECT COUNT(*)
 FROM rental
 WHERE return_date IS NULL;

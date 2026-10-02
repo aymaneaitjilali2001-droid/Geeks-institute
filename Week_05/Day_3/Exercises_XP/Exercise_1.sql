@@ -1,6 +1,6 @@
-select *
+SELECT *
 FROM language;
-select *
+SELECT *
 FROM film;
 SELECT f.title,
     f.description,
@@ -15,15 +15,14 @@ FROM language AS l
 CREATE TABLE new_film(
     id SERIAL PRIMARY KEY,
     name VARCHAR (50)
-)
+);
 INSERT INTO new_film (name)
 VALUES ('Harry Potter'),
     ('Harry Potter 2'),
     ('Harry Potter 3');
 CREATE TABLE customer_review (
     review_id SERIAL PRIMARY KEY,
-    film_id INTEGER REFERENCES film(film_id),
-    language_id INTEGER REFERENCES language(language_id),
+    film_id INTEGER NOT NULL REFERENCES new_film(id) ON DELETE CASCADE language_id INTEGER NOT NULL REFERENCES language(language_id),
     title VARCHAR(50),
     score INTEGER CHECK (
         score BETWEEN 1 AND 10
@@ -55,6 +54,6 @@ VALUES (
         'The story was interesting and entertaining.',
         CURRENT_TIMESTAMP
     );
-DELETE FROM new_film
+-- Deleting a film also deletes its reviews because film_id uses ON DELETE CASCADE.
+DELETE FROM film
 WHERE film_id = 1;
---The deletion fails because the film is referenced by a row in customer_review through the foreign key.
