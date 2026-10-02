@@ -55,5 +55,5 @@ VALUES (
         CURRENT_TIMESTAMP
     );
 -- Deleting a film also deletes its reviews because film_id uses ON DELETE CASCADE.
-DELETE FROM film
-WHERE film_id = 1;
+DELETE FROM new_film
+WHERE id = 1;
