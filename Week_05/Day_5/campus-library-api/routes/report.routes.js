@@ -7,8 +7,7 @@ import {
 
 const router = express.Router();
 
-router.get('/reports/books', getBooksReportController);
-
-router.get('/reports/overdue', getOverdueReportController);
+router.get('/books', getBooksReportController);
+router.get('/overdue', getOverdueReportController);
 
 export default router;

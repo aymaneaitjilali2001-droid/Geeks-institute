@@ -50,15 +50,36 @@ export async function findLoanById(loanId) {
 }
 
 // Créer un emprunt
-export async function createLoanModel(
-  memberId,
-  bookId,
-  dueDate
-) {
+export async function createLoanModel(memberId, bookId, dueDate) {
   const client = await pool.connect();
 
   try {
     await client.query('BEGIN');
+
+    // Verrouiller le livre pendant la transaction
+    const bookResult = await client.query(
+      `
+        SELECT id, available_copies
+        FROM books
+        WHERE id = $1
+        FOR UPDATE
+      `,
+      [bookId]
+    );
+
+    const book = bookResult.rows[0];
+
+    // Livre inexistant
+    if (!book) {
+      await client.query('ROLLBACK');
+      return null;
+    }
+
+    // Aucun exemplaire disponible
+    if (book.available_copies <= 0) {
+      await client.query('ROLLBACK');
+      return false;
+    }
 
     // Créer l'emprunt
     const loanResult = await client.query(
@@ -109,21 +130,35 @@ export async function returnLoanModel(loanId) {
   try {
     await client.query('BEGIN');
 
-    // Récupérer le book_id
+    // Verrouiller l'emprunt
     const loanResult = await client.query(
       `
-        SELECT book_id
+        SELECT
+          id,
+          member_id,
+          book_id,
+          borrowing_date,
+          due_date,
+          return_date
         FROM loans
         WHERE id = $1
+        FOR UPDATE
       `,
       [loanId]
     );
 
     const loan = loanResult.rows[0];
 
+    // Emprunt inexistant
     if (!loan) {
       await client.query('ROLLBACK');
       return null;
+    }
+
+    // Déjà retourné
+    if (loan.return_date !== null) {
+      await client.query('ROLLBACK');
+      return false;
     }
 
     // Enregistrer le retour

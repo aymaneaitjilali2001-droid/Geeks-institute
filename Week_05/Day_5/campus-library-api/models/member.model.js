@@ -46,14 +46,18 @@ export async function createMemberModel(
         email,
         joining_date
       )
-      VALUES ($1, $2, $3)
+      VALUES (
+        $1,
+        $2,
+        COALESCE($3, CURRENT_DATE)
+      )
       RETURNING
         id,
         full_name,
         email,
         joining_date
     `,
-    [fullName, email, joiningDate]
+    [fullName, email, joiningDate || null]
   );
 
   return result.rows[0];
