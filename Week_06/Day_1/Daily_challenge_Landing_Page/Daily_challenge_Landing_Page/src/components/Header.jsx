@@ -1,10 +1,11 @@
+import { Rocket } from "lucide-react";
 function Header() {
   return (
     <header className="w-full bg-slate-50 border-b border-gray-100 px-8 py-4">
       <div className="w-full flex items-center justify-between">
         {/* Brand / Logo */}
         <div className="flex items-center gap-2 font-bold text-slate-800 text-xl">
-          <span className="text-2xl">🚀</span>
+          <Rocket className="w-7 h-7" />
           <span>Company</span>
         </div>
 
