@@ -11,7 +11,7 @@ function Phone(){
   }
     return(
         <>
-            <div>
+    <div >
 
       <h1 className="text-2xl font-bold">Phone is a {brand}</h1>
       <p>It is a {color} {model} from {year}</p>
