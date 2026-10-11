@@ -1,77 +1,22 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Mon espace | Library System</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body class="page-shell">
-    <nav class="app-nav">
-      <span class="brand">▤ Library System · Lecteur</span>
-      <button type="button" data-logout onclick="logout()" class="danger-button">
-        Déconnexion
-      </button>
-    </nav>
-    <main class="workspace">
-      <header class="page-heading">
-        <div>
-          <span class="eyebrow">DÉCOUVERTE</span>
-          <h1>Catalogue disponible</h1>
-          <p>Parcourez les livres de la bibliothèque.</p>
-        </div>
-      </header>
-      <section id="catalogue" class="collection-grid"></section>
-      <header class="page-heading" style="margin-top: 42px">
-        <div>
-          <span class="eyebrow">MON COMPTE</span>
-          <h1>Mes emprunts</h1>
-          <p>Seuls vos propres emprunts sont affichés ici.</p>
-        </div>
-      </header>
-      <section id="borrowings" class="borrowing-list"></section>
-    </main>
-    <script src="role-access.js"></script>
-    <script>
-      const esc = (v) =>
-        String(v ?? "").replace(
-          /[&<>"']/g,
-          (c) =>
-            ({
-              "&": "&amp;",
-              "<": "&lt;",
-              ">": "&gt;",
-              '"': "&quot;",
-              "'": "&#039;",
-            })[c],
-        );
-      (async () => {
-        const currentUser = await requireRole("member");
-        if (!currentUser) return;
-        const headers = {
-          Authorization: `Bearer ${localStorage.getItem("token")}`,
-        };
-        const [booksResponse, borrowingsResponse] = await Promise.all([
-          fetch("/backend-api/books", { headers }),
-          fetch("/backend-api/borrowings", { headers }),
-        ]);
-        const books = await booksResponse.json(),
-          borrowings = await borrowingsResponse.json();
-        document.getElementById("catalogue").innerHTML =
-          books
-            .map(
-              (b) =>
-                `<article class="list-card"><span class="status">${b.availableQuantity}/${b.quantity} disponibles</span><h2 style="margin-top:13px">${esc(b.title)}</h2><p>${esc(b.author?.name || "Auteur non renseigné")}</p><p>${esc(b.category?.name || "Sans catégorie")}</p></article>`,
-            )
-            .join("") || "<p>Aucun livre disponible.</p>";
-        document.getElementById("borrowings").innerHTML =
-          borrowings
-            .map(
-              (b) =>
-                `<article class="list-card"><span class="status">${esc(b.status)}</span><h2 style="margin-top:12px">${esc(b.book?.title || "Livre")}</h2><p>Échéance · ${new Date(b.dueDate).toLocaleDateString("fr-FR")}</p></article>`,
-            )
-            .join("") || "<p>Vous n’avez aucun emprunt.</p>";
-      })();
-    </script>
-  </body>
-</html>
+    <head><meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Mon catalogue | Library System</title>
+        <link rel="stylesheet" href="styles.css"></head>
+        <body class="page-shell">
+            <nav class="app-nav">
+                <span class="brand">▤ Library System · Lecteur</span>
+                <button onclick="logout()" class="danger-button">Déconnexion</button>
+            </nav>
+            <main class="workspace">
+                <header class="page-heading">
+                    <div><span class="eyebrow">DÉCOUVERTE</span>
+                        <h1>Catalogue disponible</h1>
+                        <p>Parcourez les livres de la bibliothèque.</p>
+                    </div>
+                </header>
+                <section id="catalogue" class="collection-grid"></section>
+            </main>
+            <script src="role-access.js"></script>
+            <script>const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));(async()=>{const user=await requireRole('member');if(!user)return;const r=await fetch('/backend-api/books',{headers:{Authorization:`Bearer ${localStorage.getItem('token')}`}});const books=await r.json();document.getElementById('catalogue').innerHTML=books.map(b=>`<article class="list-card"><span class="status">${b.availableQuantity}/${b.quantity} disponibles</span><h2 style="margin-top:13px">${esc(b.title)}</h2><p>${esc(b.author?.name||'Auteur non renseigné')}</p><p>${esc(b.category?.name||'Sans catégorie')}</p></article>`).join('')||'<p>Aucun livre disponible.</p>'})();</script></body></html>
