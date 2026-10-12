@@ -1,0 +1,11 @@
+### 1. How Much Sleep Do Americans Really Get? (Le sommeil des Américains)
+
+Ce jeu de données contient 945 lignes et 9 colonnes. Il fournit des informations sur les habitudes de sommeil des Américains, notamment le nombre moyen d'heures de sommeil par jour, l'année, le groupe d'âge, le sexe, le type de jour et l'activité. Il ne contient aucune valeur manquante.
+
+### 2. Global Trends in Mental Health Disorder (Les tendances mondiales des troubles mentaux)
+
+Ce jeu de données contient 108 553 lignes et 11 colonnes. Il présente des informations sur différents troubles mentaux, notamment la schizophrénie, les troubles bipolaires, la dépression, les troubles anxieux et les troubles alimentaires. Il comprend également des informations sur les pays ou entités et les années. Plusieurs colonnes contiennent des valeurs manquantes.
+
+### 3. Credit Card Approvals (Approbations de cartes de crédit)
+
+Le fichier `clean_dataset.csv` contient 690 lignes et 16 colonnes. Il présente des informations sur les demandeurs de cartes de crédit, telles que l'âge, le sexe, l'endettement, l'emploi, les revenus, le score de crédit et le statut d'approbation. Il ne contient aucune valeur manquante.
