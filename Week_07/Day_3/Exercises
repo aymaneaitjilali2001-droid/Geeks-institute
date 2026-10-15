@@ -1,0 +1,147 @@
+## 1. Problem Statement
+
+The objective of this project is to predict whether a loan applicant is likely to default on a loan, using the target variable `loan_default`, where 1 represents a default and 0 represents no default. The prediction will help financial institutions assess credit risk and make better-informed lending decisions.
+
+## 2. Required Data Types
+
+- **Applicant information:** Age, when legally appropriate, and other relevant applicant details can help describe the population applying for loans.
+- **Employment information:** Employment status and employment length can help assess the stability of an applicant's income.
+- **Financial information:** Annual income, monthly expenses, and existing debts can help estimate the applicant's ability to repay a loan.
+- **Credit history:** Credit score, previous defaults, and late payments can help identify patterns associated with repayment difficulties.
+- **Loan information:** Loan amount, interest rate, loan term, and loan purpose can help estimate the financial burden of a loan.
+- **Repayment history:** Payment dates, missed payments, outstanding balances, and previous repayment behavior can help identify borrowers who may experience difficulties repaying.
+- **Account information:** The number of open credit accounts and total credit utilization can help evaluate how much existing credit an applicant is using.
+
+## 3. Data Sources and Collection
+
+The first source will be the financial institution's internal records, including loan applications, customer financial information, and repayment histories. These records can be extracted from the institution's databases and combined using appropriate customer or loan identifiers.
+
+The second source will be credit bureaus, which may provide credit scores, credit histories, and information about existing debts. This information should only be obtained with the necessary legal authorization and in accordance with applicable regulations.
+
+Loan application forms and authorized financial data providers may provide additional information when necessary. The collected datasets should be checked, cleaned, and integrated into a consistent format.
+
+## 4. Risks and Constraints
+
+Data collection must respect privacy, data protection laws, and financial regulations. Missing values, duplicate records, incorrect information, and inconsistent formats can reduce data quality. Sampling bias may cause the model to perform poorly for certain groups of applicants. Sensitive or legally restricted attributes should not be used inappropriately, and the institution should establish clear data governance, security, fairness, and monitoring procedures.
+
+## Conclusion
+
+This project will use historical loan data to build a supervised machine learning model that estimates the probability of loan default. The model should support responsible credit-risk assessment rather than automatically making every lending decision.
+
+## 1. Selected Features
+
+The most relevant features for predicting loan defaults are `credit_score`, `debt_to_income`, `annual_income`, `loan_amount`, `interest_rate`, `employment_length`, `num_delinquencies`, `total_utilization`, and `term`.
+
+## 2. Justification of Selected Features
+
+- **Credit score:** A lower credit score may indicate a history of repayment difficulties.
+- **Debt-to-income ratio:** A high debt-to-income ratio may indicate that an applicant already has significant financial obligations compared with their income.
+- **Annual income:** Income helps estimate whether an applicant has sufficient financial resources to repay a loan.
+- **Loan amount:** A large loan may be more difficult to repay, depending on the applicant's income and other financial obligations.
+- **Interest rate:** A higher interest rate increases the cost of borrowing and may increase repayment difficulties.
+- **Employment length:** A longer employment history may indicate greater income stability, although it does not guarantee repayment.
+- **Number of delinquencies:** Previous late payments may indicate a higher risk of future repayment problems.
+- **Total credit utilization:** High credit utilization may indicate that an applicant is already relying heavily on available credit.
+- **Loan term:** A longer or shorter repayment period can affect monthly payments and the total cost of the loan.
+
+## 3. Features to Exclude or Review Carefully
+
+- **Age:** I would exclude age unless its use is legally permitted and justified, because it is a sensitive characteristic that may introduce unfair discrimination.
+- **Home ownership:** I would review this feature carefully because it may reflect socioeconomic differences and should only be used when relevant and legally appropriate.
+- **Purpose:** I would retain this feature only if it provides reliable predictive information and does not create unfair outcomes.
+- **Application type:** I would assess whether this feature is genuinely relevant before including it.
+- **State and ZIP code:** I would generally exclude these features because location can act as a proxy for socioeconomic status or protected characteristics.
+- **Number of open accounts:** I would consider this feature if it adds useful information beyond credit score and credit utilization.
+
+## 4. Data Preprocessing
+
+I would encode categorical variables, such as `home_ownership`, `purpose`, and `term`, using one-hot encoding when the categories have no natural order. I would impute missing numerical values using the median and missing categorical values using the most frequent category, fitting the imputation and encoding steps on the training data only.
+
+## 1. Model Selection
+
+I would choose Logistic Regression and Random Forest as candidate models for loan default prediction. Logistic Regression provides a simple and interpretable baseline, while Random Forest can capture more complex relationships between the features and loan defaults.
+
+## 2. Evaluation Plan
+
+I would split the dataset into 80% training data and 20% testing data, using stratified sampling to preserve the proportion of default and non-default cases. I would use stratified five-fold cross-validation on the training data to evaluate the models more reliably.
+
+I would report accuracy, precision, recall, F1-score, ROC-AUC, and PR-AUC. Accuracy measures the proportion of correct predictions, precision measures how many predicted defaults are actual defaults, and recall measures how many actual defaults the model identifies. The F1-score balances precision and recall, while ROC-AUC and PR-AUC help evaluate how well the model distinguishes between the two classes.
+
+## 3. Handling Class Imbalance
+
+Loan default datasets may contain many more non-default cases than default cases. I would use stratified splitting and consider class weights or resampling methods on the training data to help the model learn from the minority class. I would evaluate the impact of these methods on precision, recall, F1-score, and PR-AUC.
+
+## 4. Decision Threshold and Optimization
+
+I would begin with a decision threshold of 0.5 and then compare alternative thresholds using validation data. I would choose a threshold that balances the cost of missing a potential default against the cost of incorrectly identifying a reliable borrower as high risk.
+
+Finally, I would optimize hyperparameters using grid search or randomized search with cross-validation. All preprocessing, imputation, encoding, and resampling would be fitted within the training folds to prevent data leakage, and the test set would be used only for the final evaluation.
+
+## Conclusion
+
+Logistic Regression and Random Forest are suitable starting points for this binary classification problem. The best model should be selected based on reliable validation results, the business costs of prediction errors, and fairness considerations.
+
+
+## Scenario 1: Predicting Stock Prices
+
+**Machine learning type:** Supervised Learning, specifically regression.
+
+**Input data:** The input data may include historical stock prices, trading volumes, and relevant market indicators.
+
+**Output:** The model predicts a future stock price or return.
+
+**Learning signal or objective:** The model learns from historical examples containing known prices or returns and minimizes a prediction error, such as Mean Squared Error (MSE).
+
+**Justification:** Supervised regression is appropriate because historical data contains known numerical outcomes that can be used to train the model.
+
+## Scenario 2: Organizing a Library of Books
+
+**Machine learning type:** Unsupervised Learning, specifically clustering, when the objective is to group books according to similarities without predefined labels.
+
+**Input data:** The input data may include book titles, descriptions, keywords, authors, and text-based representations of book content.
+
+**Output:** The model produces groups of similar books based on their content or other selected characteristics.
+
+**Learning signal or objective:** The model identifies patterns and similarities in the data without using predefined category labels, aiming to create meaningful clusters.
+
+**Justification:** Unsupervised clustering is suitable when the categories are not already known and the objective is to discover groups automatically. If the books already have labeled genres and the goal is to predict those genres, supervised classification would be more appropriate.
+
+## Scenario 3: Programming a Robot to Navigate a Maze
+
+**Machine learning type:** Reinforcement Learning.
+
+**Input data:** The robot receives information about its current position, nearby obstacles, possible movements, and the maze layout.
+
+**Output:** The robot selects actions, such as moving forward, turning left, or turning right, to reach the destination.
+
+**Learning signal or objective:** The robot learns through rewards and penalties, receiving positive rewards for reaching the destination and penalties for unnecessary movements or collisions.
+
+**Justification:** Reinforcement learning is suitable because the robot learns a strategy by interacting with its environment and trying to maximize its cumulative reward.
+
+## 1. Supervised Learning: Logistic Regression
+
+I would use Logistic Regression to classify loan applications as potential defaults or non-defaults. I would divide the labeled dataset into training and testing sets and use stratified five-fold cross-validation on the training data to estimate the model's performance.
+
+I would report accuracy, precision, recall, F1-score, ROC-AUC, and PR-AUC. I would also examine a confusion matrix and plot the ROC curve to understand the model's errors and its ability to distinguish between the classes. The decision threshold would be selected using validation data based on the costs of false positives and false negatives.
+
+The main evaluation challenge is that imbalanced data can make accuracy misleading, and performance may change when the model is applied to new data.
+
+## 2. Unsupervised Learning: K-Means Clustering
+
+I would use K-Means to group customers according to similarities in selected financial characteristics, such as income, debt-to-income ratio, and credit utilization. Before clustering, I would standardize numerical features because variables with larger scales can dominate the distance calculations.
+
+I would use the elbow method to compare the within-cluster sum of squares for different numbers of clusters. I would also calculate the silhouette score, which measures how well each observation fits its own cluster compared with other clusters. I would inspect diagnostic plots, such as an elbow plot and a two-dimensional cluster scatter plot, to understand the cluster structure.
+
+The main evaluation challenge is that clustering does not have a single correct answer when true labels are unavailable, and a high silhouette score does not necessarily mean that the groups are useful in practice.
+
+## 3. Reinforcement Learning: Q-Learning
+
+I would use Q-Learning to train an agent to navigate a maze. The agent would observe its current state, choose an action, and receive a reward or penalty based on the result.
+
+I would measure performance by tracking cumulative reward and the average number of steps needed to reach the goal over multiple episodes. I would assess convergence by checking whether rewards and learned behavior become relatively stable over time. I would balance exploration and exploitation using an epsilon-greedy strategy, which allows the agent to try new actions while increasingly favoring actions that have performed well.
+
+The main evaluation challenge is that results may vary between training runs, and high rewards during training do not guarantee good performance in unfamiliar environments. Therefore, I would test the learned policy in separate evaluation episodes without exploratory actions.
+
+## Conclusion
+
+Supervised learning can be evaluated using known labels and classification metrics, while unsupervised learning requires measures of cluster quality and meaningful interpretation. Reinforcement learning is evaluated through rewards and behavior over repeated interactions, making reliable comparisons more difficult because the environment and learning process can be variable.
