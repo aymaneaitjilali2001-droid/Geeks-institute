@@ -1,0 +1,29 @@
+# Exercise 2: Building a Simple Perceptron Decision System
+
+## 1. Calculate the output
+
+Formula:
+
+Weighted Sum = (Temperature × 0.6) + (Rain × 0.4) + Bias
+
+Bias = 2, Threshold = 20
+
+Case 1: Temperature = 70°F, Rain = 0
+
+Weighted Sum = (70 × 0.6) + (0 × 0.4) + 2= 44
+
+Since 44 > 20, the output is 1.
+
+Decision: Yes, go outside.
+
+Case 2: Temperature = 50°F, Rain = 1
+
+Weighted Sum = (50 × 0.6) + (1 × 0.4) + 2 = 32.4
+
+Since 32.4 > 20, the output is 1.
+
+Decision: Yes, go outside.
+
+## 2. Interpret the results
+
+Yes, the perceptron suggests going outside in both cases because both weighted sums (44 and 32.4) are greater than the threshold of 20. Therefore, the output is 1 in both cases.

@@ -1,0 +1,11 @@
+1. Observe how the weights and bias update.
+
+The initial weights are [0.6, 0.3], and the initial bias is 10. After the update, the weights become [2.544, 39.18], and the bias becomes 10.486.
+
+2. Why does gradient descent reduce the error?
+
+Gradient descent adjusts the weights and bias to reduce the prediction error. However, the learning rate must be appropriate. In this example, the learning rate of 0.01 is too high, so the error actually increases after the update.
+
+3. Modify the initial weights or learning rate.
+
+We can reduce the learning rate from 0.01 to 0.00001. This makes the updates smaller and helps prevent the model from making excessively large adjustments.

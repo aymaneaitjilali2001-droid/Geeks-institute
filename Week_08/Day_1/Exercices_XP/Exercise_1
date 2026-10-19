@@ -1,0 +1,35 @@
+1. What is the key difference between traditional machine learning and deep learning?
+Traditional machine learning often requires humans to select and prepare the important features manually. Deep learning uses neural networks with multiple layers to automatically learn features from raw data.
+
+Example: In traditional ML, we may manually select image features. In deep learning, a CNN can learn features directly from image pixels.
+2. How do artificial neural networks (ANNs) mimic the human brain?
+ANNs are inspired by the way neurons in the human brain communicate. They contain artificial neurons connected by weighted links. Each neuron processes inputs and passes information to other neurons.
+
+Like the brain, an ANN learns from examples, but it does not reproduce the brain's full biological functioning.
+3. Why does deep learning perform better on large datasets compared to traditional machine learning?
+Deep learning can learn complex patterns and hierarchical representations from large amounts of data. As more useful training data becomes available, its performance can improve.
+
+It is especially effective for complex data such as images, audio, text, and videos.
+4. What are some challenges of deep learning, and how can they be addressed?
+Three major challenges are:
+- High data requirements: use transfer learning or data augmentation.
+- High computational costs: use GPUs, TPUs, or cloud AI services.
+- Lack of interpretability: use Explainable AI tools such as SHAP and LIME to help understand predictions.
+5. What is feature engineering, and why is it not needed in deep learning?
+Feature engineering is the process of manually selecting or creating useful characteristics from data to train a model.
+
+Deep learning generally reduces the need for manual feature engineering because neural networks learn useful features automatically from raw data.
+6. What role do hidden layers play in a deep learning model?
+Hidden layers process input data and learn increasingly complex patterns.
+
+For example, in image recognition:
+- Early layers detect edges and textures.
+- Middle layers recognize shapes and object parts.
+- Deeper layers identify complete objects, such as cars or cats.
+7. In an artificial neural network (ANN), what is the function of an activation function?
+An activation function transforms a neuron's calculated input into an output. It introduces non-linearity, allowing the network to learn complex relationships that a network using only linear transformations could not represent.
+
+Examples include:
+- ReLU: \(f(x)=\max(0,x)\)
+- Sigmoid: \(f(x)=\frac{1}{1+e^{-x}}\)
+ReLU is commonly used in hidden layers, while sigmoid can be used in the output layer for binary classification.
