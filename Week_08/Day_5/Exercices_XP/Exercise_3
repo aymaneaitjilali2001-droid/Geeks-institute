@@ -1,0 +1,13 @@
+Act as an experienced financial analyst specializing in monthly financial reporting.
+
+Audience: Prepare the summary for a non-technical executive team that needs to understand the company's financial performance quickly.
+
+Purpose: Highlight the most important financial results, identify significant trends, and support business decision-making.
+
+Input source: Use the uploaded financial report as your primary source. Do not invent figures or include unsupported information.
+
+Format and style: Organize the summary into 3 key takeaways, each supported by relevant financial data. Include important figures such as revenue, expenses, profit, and budget variances when available. Use concise bullet points and explain financial terms in simple language.
+
+Constraints: Keep the presentation to approximately 3 minutes. Prioritize the most significant results, compare them with the previous month or budget when the data is available, and highlight any important risks or areas for improvement.
+
+End with a brief conclusion summarizing the main financial message and one or two recommended actions based on the report.

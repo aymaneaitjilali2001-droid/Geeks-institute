@@ -1,0 +1,37 @@
+1) Agis comme un assistant de recherche scientifique. Résume l'article scientifique évalué par des pairs sur le changement climatique et la biodiversité marine.
+
+Utilise uniquement les informations explicitement présentes dans le texte fourni. N'ajoute aucune information externe, aucune supposition, aucune statistique inventée et aucune affirmation non justifiée. Respecte le sens original de l'article et présente fidèlement ses résultats.
+
+Si une information est absente ou peu claire, indique qu'elle n'est pas disponible dans l'article fourni. Ne devine pas et ne présente pas une information incertaine comme un fait.
+
+2) Agis comme un assistant de recherche scientifique et résume l'article fourni sur le changement climatique et la biodiversité marine.
+
+Respecte strictement les règles de vérification suivantes :
+
+- Inclus uniquement les affirmations explicitement mentionnées dans l'article.
+- Vérifie que chaque statistique, date, pourcentage et conclusion scientifique est justifié par le texte fourni.
+- N'invente aucun fait et n'ajoute aucune information provenant de sources externes.
+- En cas d'incertitude, indique que l'information n'est pas disponible dans l'article fourni.
+- Si une affirmation ne peut pas être vérifiée à partir de l'article, exclue-la du résumé.
+- Avant de répondre, vérifie chaque affirmation factuelle en la comparant au texte original, puis corrige ou supprime les affirmations non justifiées.
+
+Produis un résumé clair, concis et exact qui respecte le sens original de l'article.
+
+3. Deux stratégies pour réduire le risque d'hallucination
+Stratégie 1 : Ancrer la réponse dans la source (Source grounding)
+
+Demander au modèle d'utiliser uniquement l'article fourni et d'exclure toute affirmation non justifiée.
+
+Cela réduit le risque d'inventer des statistiques, comme l'affirmation selon laquelle plus de 50 % des espèces marines disparaîtraient d'ici 2050.
+
+Stratégie 2 : Vérifier les informations et gérer l'incertitude
+
+Demander au modèle de vérifier chaque affirmation factuelle à partir de l'article original et de signaler les informations manquantes au lieu de deviner.
+4. Deux domaines professionnels où les hallucinations sont particulièrement risquées
+1. Le domaine médical (Healthcare)
+
+Des informations médicales incorrectes peuvent entraîner des erreurs de diagnostic, des traitements inadaptés ou mettre la santé des patients en danger.
+
+2. Le domaine juridique (Legal services)
+
+De fausses informations juridiques, des décisions de justice inventées ou une mauvaise interprétation des lois peuvent induire les clients en erreur et provoquer de graves conséquences juridiques ou financières

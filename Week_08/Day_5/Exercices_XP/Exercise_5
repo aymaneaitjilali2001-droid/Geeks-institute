@@ -1,0 +1,50 @@
+Act as a professional marketing copywriter for a wearable technology company.
+
+Write a friendly and engaging product blurb for the new PulseOne Mini smartwatch for an email marketing campaign.
+
+Follow these rules strictly:
+
+- Write exactly 3 bullet points.
+- Use no more than 50 words in total, including all bullet points.
+- Mention all three features: battery life, fitness tracking, and Bluetooth compatibility.
+- Use a friendly, appealing, and easy-to-understand tone.
+- Do not add an introduction, conclusion, title, or extra text.
+- Do not invent specific product specifications, such as battery duration or Bluetooth version, if they have not been provided.
+
+Before submitting, check the word count and verify that all three features are included. If any rule is violated, revise the response before providing the final version.
+
+
+
+1. Did the model stick to the word count?
+
+Yes. The product blurb contains fewer than 50 words.
+
+2. Were all 3 product features mentioned?
+
+Yes. All three required features are mentioned: battery life, fitness tracking, and Bluetooth compatibility.
+
+3. Is the tone friendly and engaging?
+
+Yes. The language is friendly, positive, and appealing, making the product attractive to potential customers
+
+
+
+
+
+Act as a professional marketing copywriter.
+
+Create a product blurb for the PulseOne Mini smartwatch for an email campaign.
+
+MANDATORY REQUIREMENTS:
+
+1. Output exactly 3 bullet points—no more and no fewer.
+2. The entire blurb must contain 50 words or fewer, including every word in the bullet points.
+3. Bullet 1 must mention battery life.
+4. Bullet 2 must mention fitness tracking.
+5. Bullet 3 must mention Bluetooth compatibility.
+6. Use a friendly, engaging, and concise tone.
+7. Do not include a heading, introduction, conclusion, or text outside the 3 bullet points.
+8. Do not invent product specifications or unsupported claims.
+
+FINAL VALIDATION:\
+Count all words in the complete output. Confirm that there are exactly 3 bullet points, the total is no more than 50 words, and all required features are mentioned. If any condition fails, rewrite and check again before responding. Output only the validated blurb.

@@ -1,0 +1,43 @@
+# Report: Structured and Unstructured Data
+
+## Introduction
+
+Data can be classified into two main types: structured data and unstructured data. Structured data is organized in a predefined format, such as rows and columns. Unstructured data does not follow a predefined tabular format and can include images, audio recordings, and free-form text.
+
+## Classification of Data Sources
+
+**1. A company’s financial reports stored in an Excel file**
+
+**Classification: Structured Data**
+
+Financial reports are generally organized into rows and columns. This makes the information easy to read, search, calculate, and analyze.
+
+**2. Photographs uploaded to a social media platform**
+
+**Classification: Unstructured Data**
+
+Photographs are image files that do not follow a predefined tabular structure. They contain visual information that requires image-processing techniques to analyze automatically.
+
+**3. A collection of news articles on a website**
+
+**Classification: Unstructured Data**
+
+News articles mainly consist of free-form text. Although a website may organize articles using titles, dates, and categories, the main content of each article is generally unstructured.
+
+**4. Inventory data in a relational database**
+
+**Classification: Structured Data**
+
+Inventory data is stored in tables with predefined columns, such as product ID, product name, quantity, and price. This organization makes it easy to search, update, and analyze the data.
+
+**5. Recorded interviews from a market research study**
+
+**Classification: Unstructured Data**
+
+Recorded interviews contain audio information, including spoken words, pauses, and changes in tone. The recordings do not follow a predefined tabular structure.
+
+## Conclusion
+
+Structured data is organized in a predefined format, which makes it easier to manage and analyze using tools such as Excel, SQL, and Pandas. Unstructured data includes formats such as photographs, audio recordings, and free-form text, which often require specialized techniques to analyze.
+
+Understanding the difference between these two types of data helps us choose appropriate tools and methods for data analysis.
