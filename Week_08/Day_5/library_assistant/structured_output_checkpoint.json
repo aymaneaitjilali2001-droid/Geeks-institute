@@ -1,0 +1,6 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "response_format_accepted": true,
+  "output_validated": true,
+  "error": null
+}
