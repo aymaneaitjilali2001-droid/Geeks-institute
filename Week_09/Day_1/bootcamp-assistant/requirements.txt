@@ -1,0 +1,7 @@
+Flask
+openai
+qdrant-client
+pymongo
+python-dotenv
+email-validator
+pandas

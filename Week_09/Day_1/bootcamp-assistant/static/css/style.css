@@ -1,0 +1,324 @@
+/* ============================================================
+   1. VARIABLES (couleurs à contraste lisible, WCAG AA)
+   ============================================================ */
+
+:root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --text: #1a1f2e;
+    --muted: #4a5468;
+    --border: #d5dbe7;
+
+    --primary: #1f4fd1;
+    --primary-hover: #183fa8;
+    --on-primary: #ffffff;
+
+    --visitor-bg: #1f4fd1;
+    --visitor-text: #ffffff;
+    --assistant-bg: #eef1f7;
+    --assistant-text: #1a1f2e;
+
+    --error-bg: #fdecec;
+    --error-text: #8a1c1c;
+    --error-border: #e5a4a4;
+
+    --focus: #ffb000;
+    --radius: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #11141c;
+        --surface: #1a1f2b;
+        --text: #eef1f7;
+        --muted: #b4bccd;
+        --border: #313a4d;
+
+        --primary: #6f97ff;
+        --primary-hover: #8eadff;
+        --on-primary: #0b1020;
+
+        --visitor-bg: #3a63d8;
+        --visitor-text: #ffffff;
+        --assistant-bg: #262d3d;
+        --assistant-text: #eef1f7;
+
+        --error-bg: #3a1b1d;
+        --error-text: #ffc9c9;
+        --error-border: #7a3236;
+    }
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -48px;
+    padding: 8px 12px;
+    background: var(--primary);
+    color: var(--on-primary);
+    border-radius: 8px;
+    z-index: 10;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+/* Focus clavier toujours visible */
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* ============================================================
+   3. MISE EN PAGE
+   ============================================================ */
+
+.app {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 860px;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.app-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.app-header h1 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+.intro {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ============================================================
+   4. CONVERSATION
+   ============================================================ */
+
+.conversation {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    /* Conserver les retours à la ligne du texte brut */
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message-author {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.message-visitor {
+    align-self: flex-end;
+    background: var(--visitor-bg);
+    color: var(--visitor-text);
+    border-bottom-right-radius: 4px;
+}
+
+.message-assistant {
+    align-self: flex-start;
+    background: var(--assistant-bg);
+    color: var(--assistant-text);
+    border-bottom-left-radius: 4px;
+}
+
+.message-sources {
+    margin: 8px 0 0;
+    padding: 6px 0 0 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: normal;
+}
+
+/* ============================================================
+   5. CHARGEMENT ET ERREUR
+   ============================================================ */
+
+.loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+}
+
+.loading[hidden],
+.error[hidden] {
+    display: none;
+}
+
+.dots {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    animation: blink 1.2s infinite ease-in-out;
+}
+
+.dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+    0%, 80%, 100% { opacity: 0.25; }
+    40% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dots span {
+        animation: none;
+    }
+}
+
+.error {
+    padding: 10px 14px;
+    background: var(--error-bg);
+    color: var(--error-text);
+    border: 1px solid var(--error-border);
+    border-radius: 10px;
+}
+
+/* ============================================================
+   6. FORMULAIRE ET BOUTONS
+   ============================================================ */
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+}
+
+.chat-form textarea {
+    flex: 1;
+    min-height: 48px;
+    max-height: 160px;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    resize: none;
+}
+
+.btn {
+    min-height: 48px;
+    padding: 0 18px;
+    font: inherit;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    border: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+.btn-secondary {
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--assistant-bg);
+}
+
+/* ============================================================
+   7. MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+    .app-header {
+        flex-direction: column;
+    }
+
+    .app-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .message {
+        max-width: 92%;
+    }
+}

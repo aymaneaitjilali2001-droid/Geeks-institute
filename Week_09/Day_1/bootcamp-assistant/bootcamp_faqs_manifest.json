@@ -1,0 +1,5 @@
+{
+  "embedding_model": "nvidia/nemotron-3.5-embed-1b",
+  "vector_size": 2048,
+  "collection_name": "bootcamp_faqs"
+}

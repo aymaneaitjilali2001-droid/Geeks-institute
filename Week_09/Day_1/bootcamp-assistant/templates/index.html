@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistant Bootcamp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Lien d'évitement pour les utilisateurs du clavier -->
+    <a class="skip-link" href="#message-input">Aller directement à la saisie</a>
+
+    <main class="app">
+        <!-- ===================== EN-TÊTE ===================== -->
+        <header class="app-header">
+            <div>
+                <h1>Assistant AI Full Stack Developer Bootcamp</h1>
+                <p class="intro">
+                    Pose tes questions sur le programme, les horaires, les tarifs
+                    ou les prérequis. L'assistant peut aussi t'aider à
+                    enregistrer ta demande d'inscription.
+                </p>
+            </div>
+
+            <button type="button" id="new-conversation" class="btn btn-secondary">
+                Nouvelle conversation
+            </button>
+        </header>
+
+        <!-- ===================== CONVERSATION ===================== -->
+        <section
+            id="conversation"
+            class="conversation"
+            aria-label="Conversation avec l'assistant"
+            aria-live="polite"
+            aria-relevant="additions"
+            tabindex="0"
+        >
+            <!-- Les messages sont ajoutés par app.js avec textContent -->
+        </section>
+
+        <!-- Indicateur de chargement -->
+        <div id="loading" class="loading" role="status" hidden>
+            <span class="dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </span>
+            <span>L'assistant réfléchit…</span>
+        </div>
+
+        <!-- Message d'erreur -->
+        <div id="error" class="error" role="alert" hidden></div>
+
+        <!-- ===================== SAISIE ===================== -->
+        <form id="chat-form" class="chat-form" novalidate>
+            <label for="message-input" class="visually-hidden">Ton message</label>
+            <textarea
+                id="message-input"
+                name="message"
+                rows="1"
+                maxlength="2000"
+                placeholder="Écris ton message… (Entrée pour envoyer, Maj+Entrée pour une nouvelle ligne)"
+                aria-describedby="input-help"
+                autocomplete="off"
+                required
+            ></textarea>
+            <button type="submit" id="send-button" class="btn btn-primary">
+                Envoyer
+            </button>
+        </form>
+        <p id="input-help" class="visually-hidden">
+            Appuie sur Entrée pour envoyer et sur Maj+Entrée pour aller à la ligne.
+        </p>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>
