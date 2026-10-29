@@ -1,0 +1,10 @@
+flask
+flask-cors
+python-dotenv
+mongoengine
+bcrypt==4.0.1
+PyJWT
+openai
+flask-cors
+qdrant-client
+docling

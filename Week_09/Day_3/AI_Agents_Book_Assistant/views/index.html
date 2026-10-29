@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        textarea {
+            resize: none
+        }
+    </style>
+</head>
+
+<body class="bg-white text-neutral-950 antialiased">
+    <main class="mx-auto flex min-h-[100dvh] max-w-[922px] flex-col px-5 pt-6 sm:px-7 sm:pt-7">
+        <header class="flex items-start justify-between gap-4 border-b border-neutral-100 pb-5">
+            <div>
+                <h1 class="text-2xl font-medium">Chat assistant</h1>
+                <p class="mt-1 text-base text-neutral-500">Ask a question or get help with a task.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <label for="user" class="sr-only">Your name</label>
+                <input id="user" type="text" maxlength="80" autocomplete="nickname" placeholder="Your name"
+                    class="h-11 w-36 rounded-full border border-neutral-200 bg-white px-4 text-sm outline-none placeholder:text-neutral-400 focus:border-blue-600">
+                <button id="clear" type="button" title="Clear displayed messages" aria-label="Clear displayed messages"
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-neutral-200 text-neutral-600 transition hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"><svg
+                        width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 7v5h-5" />
+                        <path d="M19.1 7A9 9 0 1 0 21 12" />
+                    </svg></button>
+            </div>
+        </header>
+        <section id="conversation" aria-label="Conversation" aria-live="polite" class="flex flex-1 flex-col gap-6 py-8">
+            <div id="welcome" class="my-auto text-center">
+                <div
+                    class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+                        <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
+                    </svg>
+                </div>
+                <h2 class="text-xl font-medium">How can I help?</h2>
+                <p class="mt-2 text-neutral-500">Start a conversation below.</p>
+            </div>
+        </section>
+        <div class="sticky bottom-0 bg-white pb-4 pt-2">
+            <p id="status" role="status" class="mb-2 hidden text-sm text-red-700"></p>
+            <form id="composer" class="rounded-[26px] bg-[#f1f1f1] p-4 focus-within:ring-2 focus-within:ring-blue-200">
+                <label for="message" class="sr-only">Your message</label><textarea id="message" rows="2"
+                    maxlength="10000" placeholder="Ask anything..."
+                    class="block max-h-48 w-full bg-transparent text-lg leading-7 outline-none placeholder:text-neutral-500"></textarea>
+                <div class="mt-2 flex items-end justify-between gap-4"><span class="text-xs text-neutral-500">Enter to
+                        send · Shift + Enter for a new line</span><button id="send" type="submit"
+                        aria-label="Send message"
+                        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1648ee] text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"><svg
+                            width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 19V5M5 12l7-7 7 7" />
+                        </svg></button></div>
+            </form>
+            <p class="mt-2 text-center text-xs text-neutral-400">Each name keeps its own conversation. Clearing the
+                screen does not reset that history.</p>
+        </div>
+    </main>
+    <script>
+        const form = document.getElementById('composer');
+        const input = document.getElementById('message');
+        const conversation = document.getElementById('conversation');
+        const status = document.getElementById('status');
+        const send = document.getElementById('send');
+        const clear = document.getElementById('clear');
+        const userInput = document.getElementById('user');
+        let busy = false;
+        userInput.value = localStorage.getItem('chat-user') || '';
+        let activeUser = userInput.value.trim();
+        function updateSend() { send.disabled = busy || !input.value.trim() || !userInput.value.trim(); }
+        function addMessage(text, role) {
+            document.getElementById('welcome')?.remove();
+            const row = document.createElement('div');
+            row.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+            const bubble = document.createElement('div');
+            bubble.className = role === 'user' ? 'max-w-[85%] whitespace-pre-wrap break-words rounded-[24px] bg-[#f1f1f1] px-5 py-3 text-[17px] leading-7' : 'max-w-full whitespace-pre-wrap break-words px-1 py-2 text-[17px] leading-7';
+            bubble.textContent = text;
+            row.appendChild(bubble); conversation.appendChild(row); row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            return row;
+        }
+        userInput.addEventListener('input', () => { localStorage.setItem('chat-user', userInput.value.trim()); updateSend(); });
+        userInput.addEventListener('change', () => {
+            const next = userInput.value.trim();
+            if (next === activeUser) return;
+            activeUser = next;
+            conversation.replaceChildren();
+            status.classList.add('hidden');
+        });
+        input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 192) + 'px'; updateSend(); });
+        input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); form.requestSubmit(); } });
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const query = input.value.trim();
+            const user = userInput.value.trim();
+            if (!user) { status.textContent = 'Enter your name so this conversation stays separate.'; status.classList.remove('hidden'); userInput.focus(); return; }
+            if (!query || busy) return;
+            if (location.protocol === 'file:') { status.textContent = 'Open this page through the Flask server at http://localhost:5000/ to use the chat.'; status.classList.remove('hidden'); return; }
+            status.classList.add('hidden'); addMessage(query, 'user'); input.value = ''; input.style.height = 'auto'; busy = true; updateSend(); clear.disabled = true;
+            const pending = addMessage('Thinking…', 'assistant'); pending.classList.add('text-neutral-500');
+            try {
+                const response = await fetch('/chat/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query, user }) });
+                const data = await response.json().catch(() => null);
+                if (!response.ok || typeof data?.answer !== 'string') throw new Error(data?.error || data?.message || 'The server could not generate a response.');
+                pending.remove(); addMessage(data.answer, 'assistant');
+            } catch (error) {
+                pending.remove(); status.textContent = 'Could not get a response: ' + (error.message || 'Check that the server is running.'); status.classList.remove('hidden');
+            } finally { busy = false; clear.disabled = false; updateSend(); input.focus(); }
+        });
+        clear.addEventListener('click', () => { conversation.replaceChildren(); status.classList.add('hidden'); input.focus(); });
+        updateSend();
+    </script>
+</body>
+
+</html>
