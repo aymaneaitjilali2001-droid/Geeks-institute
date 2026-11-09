@@ -1,1 +1,28 @@
 .vscode
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+service_account.json
+credentials.json
+token.json
+
+# JavaScript dependencies and build output
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# Local tooling
+.continue/
+.idea/
+.ipynb_checkpoints/

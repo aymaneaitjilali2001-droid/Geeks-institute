@@ -1,0 +1,50 @@
+# IDE and editors
+.vscode/
+.idea/
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyd
+
+# Machine Learning models
+*.pt
+*.pth
+*.onnx
+*.h5
+*.safetensors
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+service_account.json
+.service_account.json
+.credentials.json
+.token.json
+credentials.json
+token.json
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Build and distribution
+build/
+dist/
+*.egg-info/
+
+# Node.js
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
